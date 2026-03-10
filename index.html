@@ -3,1297 +3,2151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saivion Technologies — Intelligent Technology for Everyday Life</title>
+<title>Saivion — Intelligent Technology for Everyday Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@300;400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-  /* ─── RESET & BASE ─────────────────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg:       #050a12;
-    --bg2:      #080f1c;
-    --bg3:      #0c1628;
-    --surface:  #0f1e35;
-    --border:   rgba(0,200,255,0.12);
-    --cyan:     #00c8ff;
-    --cyan2:    #00e5ff;
-    --cyan-dim: rgba(0,200,255,0.15);
-    --white:    #f0f6ff;
-    --gray:     #7a90b0;
-    --gray2:    #4a5f7a;
-    --red:      #ff4060;
-    --green:    #00e5a0;
-    --font-head: 'Syne', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --glow: 0 0 40px rgba(0,200,255,0.25);
-    --glow-sm: 0 0 20px rgba(0,200,255,0.15);
-  }
-  html { scroll-behavior: smooth; font-size: 16px; }
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: var(--font-body);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  ::selection { background: var(--cyan); color: var(--bg); }
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* ─── SCROLLBAR ─────────────────────────────────────────── */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg2); }
-  ::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 3px; }
+:root {
+  /* Palette: Obsidian + Electric Indigo + Neon Lime + Warm Cream */
+  --ink:       #05050a;
+  --ink2:      #0a0a14;
+  --ink3:      #10101e;
+  --surface:   #12121f;
+  --surface2:  #1a1a2e;
 
-  /* ─── PAGE SYSTEM ───────────────────────────────────────── */
-  .page { display: none; animation: fadeIn 0.5s ease; }
-  .page.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  --indigo:    #6366f1;
+  --indigo2:   #818cf8;
+  --indigo3:   #4f46e5;
+  --indigo-glow: rgba(99,102,241,0.4);
 
-  /* ─── NOISE TEXTURE OVERLAY ────────────────────────────── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.5;
-  }
+  --lime:      #a3e635;
+  --lime2:     #bef264;
+  --lime-dim:  rgba(163,230,53,0.12);
 
-  /* ─── NAV ───────────────────────────────────────────────── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 1000;
-    padding: 0 40px;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(5,10,18,0.85);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: var(--font-head);
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--white);
-    cursor: pointer;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--cyan); }
-  .logo-dot {
-    width: 8px; height: 8px;
-    background: var(--cyan);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--cyan);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
-  .nav-links {
-    display: flex;
-    gap: 6px;
-    list-style: none;
-  }
-  .nav-links a {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--gray);
-    text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 4px;
-    transition: all 0.2s;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  .nav-links a:hover, .nav-links a.active {
-    color: var(--cyan);
-    background: var(--cyan-dim);
-  }
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 8px;
-  }
-  .hamburger span {
-    width: 24px; height: 2px;
-    background: var(--white);
-    transition: all 0.3s;
-    display: block;
-  }
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 70px; left: 0; right: 0;
-    background: rgba(8,15,28,0.98);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-    padding: 20px;
-    z-index: 999;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--gray);
-    text-decoration: none;
-    padding: 12px 16px;
-    border-radius: 6px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .mobile-menu a:hover { color: var(--cyan); background: var(--cyan-dim); }
+  --rose:      #f43f5e;
+  --amber:     #f59e0b;
+  --teal:      #2dd4bf;
 
-  /* ─── MAIN WRAPPER ──────────────────────────────────────── */
-  main { padding-top: 70px; }
+  --cream:     #faf7f0;
+  --cream2:    #e8e0d0;
+  --gray:      #6b7280;
+  --gray2:     #374151;
+  --border:    rgba(99,102,241,0.15);
+  --border2:   rgba(255,255,255,0.06);
 
-  /* ─── UTILITY ───────────────────────────────────────────── */
-  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
-  .section { padding: 100px 0; }
-  .section-sm { padding: 60px 0; }
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    margin-bottom: 24px;
-    background: var(--cyan-dim);
-  }
-  .tag::before { content: '//'; opacity: 0.5; }
-  h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-  .display-title {
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-  .section-title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    margin-bottom: 16px;
-  }
-  .cyan { color: var(--cyan); }
-  .gray-text { color: var(--gray); }
-  .lead { font-size: 1.15rem; color: var(--gray); font-weight: 300; line-height: 1.7; max-width: 560px; }
-  hr.divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
-  }
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-head:    'Cabinet Grotesk', sans-serif;
+  --font-serif:   'Instrument Serif', serif;
+  --font-mono:    'Space Mono', monospace;
 
-  /* ─── BUTTONS ───────────────────────────────────────────── */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 28px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.25s;
-    text-decoration: none;
-    font-weight: 500;
-    border: none;
-  }
-  .btn-primary {
-    background: var(--cyan);
-    color: var(--bg);
-    box-shadow: 0 0 30px rgba(0,200,255,0.3);
-  }
-  .btn-primary:hover {
-    background: var(--cyan2);
-    box-shadow: 0 0 50px rgba(0,200,255,0.5);
-    transform: translateY(-2px);
-  }
-  .btn-outline {
-    background: transparent;
-    color: var(--white);
-    border: 1px solid var(--border);
-  }
-  .btn-outline:hover {
-    border-color: var(--cyan);
-    color: var(--cyan);
-    background: var(--cyan-dim);
-    transform: translateY(-2px);
-  }
-  .btn-ghost {
-    background: transparent;
-    color: var(--cyan);
-    border: none;
-    padding-left: 0;
-    padding-right: 0;
-  }
-  .btn-ghost:hover { gap: 16px; }
-  .arrow { font-size: 1rem; transition: transform 0.2s; }
-  .btn-ghost:hover .arrow { transform: translateX(4px); }
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
-  /* ─── CARDS ─────────────────────────────────────────────── */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 32px;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .card:hover { border-color: rgba(0,200,255,0.3); box-shadow: var(--glow-sm); transform: translateY(-4px); }
-  .card:hover::before { opacity: 1; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
-  /* ─── GRID LAYOUTS ──────────────────────────────────────── */
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-head);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
 
-  /* ─── HERO SECTION ──────────────────────────────────────── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,200,255,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 50% at 80% 50%, rgba(0,200,255,0.05) 0%, transparent 60%);
-  }
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-  }
-  .hero-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-  .hero-eyebrow-line {
-    width: 48px;
-    height: 1px;
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
-  }
-  .hero-eyebrow-text {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--cyan);
-  }
-  .hero-title {
-    font-size: clamp(4rem, 10vw, 9rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-    margin-bottom: 8px;
-  }
-  .hero-subtitle {
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 400;
-    color: var(--cyan);
-    margin-bottom: 32px;
-    font-family: var(--font-head);
-    letter-spacing: -0.01em;
-  }
-  .hero-desc {
-    font-size: 1.1rem;
-    color: var(--gray);
-    max-width: 520px;
-    margin-bottom: 48px;
-    font-weight: 300;
-    line-height: 1.8;
-  }
-  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 80px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-  }
-  .stat-item {}
-  .stat-num {
-    font-family: var(--font-head);
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: var(--cyan);
-    line-height: 1;
-  }
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gray);
-    margin-top: 6px;
-  }
-  .hero-visual {
-    position: absolute;
-    right: -100px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 600px;
-    height: 600px;
-    opacity: 0.4;
-    pointer-events: none;
-  }
-  .hero-circle {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(0,200,255,0.2);
-    animation: rotate 20s linear infinite;
-  }
-  .hero-circle:nth-child(1) { width: 300px; height: 300px; top: 150px; left: 150px; animation-duration: 15s; }
-  .hero-circle:nth-child(2) { width: 450px; height: 450px; top: 75px; left: 75px; animation-duration: 25s; animation-direction: reverse; }
-  .hero-circle:nth-child(3) { width: 600px; height: 600px; top: 0; left: 0; animation-duration: 35s; }
-  .hero-dot {
-    position: absolute;
-    width: 6px; height: 6px;
-    background: var(--cyan);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--cyan);
-    top: 50%; left: 50%;
-    transform-origin: 0 0;
-  }
-  @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+::selection { background: var(--lime); color: var(--ink); }
 
-  /* ─── WHAT WE DO ────────────────────────────────────────── */
-  .what-icon {
-    width: 48px; height: 48px;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--cyan-dim);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin-bottom: 20px;
-    font-size: 1.4rem;
-  }
-  .what-title {
-    font-family: var(--font-head);
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: var(--white);
-  }
-  .what-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink2); }
+::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 2px; }
 
-  /* ─── FEATURED PRODUCT ──────────────────────────────────── */
-  .product-hero {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 480px;
-    position: relative;
-  }
-  .product-hero-content {
-    padding: 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .product-name {
-    font-family: var(--font-head);
-    font-size: 2.8rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin-bottom: 8px;
-  }
-  .product-name span { color: var(--cyan); }
-  .product-tagline {
-    font-size: 0.95rem;
-    color: var(--gray);
-    margin-bottom: 24px;
-    font-style: italic;
-    font-family: var(--font-body);
-    font-weight: 300;
-  }
-  .product-desc {
-    font-size: 1rem;
-    color: var(--gray);
-    line-height: 1.7;
-    margin-bottom: 32px;
-  }
-  .feature-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 36px;
-  }
-  .feature-list li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.88rem;
-    color: var(--white);
-    font-family: var(--font-body);
-  }
-  .feature-list li::before {
-    content: '';
-    width: 20px; height: 20px;
-    background: var(--cyan-dim);
-    border: 1px solid var(--cyan);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300c8ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-  .product-hero-visual {
-    position: relative;
-    background: linear-gradient(135deg, var(--bg3) 0%, var(--bg) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .product-hero-visual::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,200,255,0.08) 0%, transparent 70%);
-  }
-  .care-icon-display {
-    font-size: 8rem;
-    position: relative;
-    z-index: 1;
-    filter: drop-shadow(0 0 40px rgba(0,200,255,0.4));
-    animation: float 4s ease-in-out infinite;
-  }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════ */
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--lime);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s var(--ease-back), height 0.3s var(--ease-back), background 0.3s;
+  mix-blend-mode: difference;
+}
+#cursor-ring {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(163,230,53,0.4);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s var(--ease-expo), width 0.4s var(--ease-back), height 0.4s var(--ease-back), border-color 0.3s;
+}
+body:has(a:hover) #cursor,
+body:has(button:hover) #cursor { width: 24px; height: 24px; }
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring { width: 60px; height: 60px; border-color: var(--lime); }
 
-  /* ─── WHY SAIVION ───────────────────────────────────────── */
-  .why-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .why-num {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--cyan);
-    letter-spacing: 0.1em;
-    padding-top: 4px;
-    flex-shrink: 0;
-    width: 32px;
-  }
-  .why-text h4 {
-    font-size: 1rem;
-    font-weight: 600;
-    font-family: var(--font-head);
-    margin-bottom: 6px;
-    color: var(--white);
-  }
-  .why-text p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+/* ═══════════════════════════════════════
+   CANVAS BACKGROUND
+═══════════════════════════════════════ */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
 
-  /* ─── VISION ────────────────────────────────────────────── */
-  .vision-block {
-    background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 80px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .vision-block::before {
-    content: '';
-    position: absolute;
-    top: -100px; left: 50%;
-    transform: translateX(-50%);
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(0,200,255,0.08) 0%, transparent 70%);
-  }
-  .vision-quote {
-    font-family: var(--font-head);
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    max-width: 700px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .vision-quote .accent { color: var(--cyan); }
+/* ═══════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════ */
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; animation: pageIn 0.7s var(--ease-expo) forwards; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
-  /* ─── CTA ───────────────────────────────────────────────── */
-  .cta-block {
-    text-align: center;
-    padding: 100px 40px;
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-block::before {
-    content: '';
-    position: absolute;
-    bottom: -100px; left: 50%;
-    transform: translateX(-50%);
-    width: 600px; height: 300px;
-    background: radial-gradient(ellipse, rgba(0,200,255,0.06) 0%, transparent 70%);
-  }
-  .cta-block h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 16px; }
-  .cta-block p { color: var(--gray); margin-bottom: 40px; font-size: 1.05rem; }
-  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  justify-content: space-between;
+}
+nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(5,5,10,0.7);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--border2);
+  z-index: -1;
+}
 
-  /* ─── ABOUT PAGE ────────────────────────────────────────── */
-  .about-hero {
-    padding: 100px 0 60px;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, rgba(0,200,255,0.03) 0%, transparent 100%);
-  }
-  .founder-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 48px;
-    display: flex;
-    gap: 40px;
-    align-items: flex-start;
-    margin-top: 48px;
-  }
-  .founder-avatar {
-    width: 100px; height: 100px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--cyan-dim), var(--bg3));
-    border: 2px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.5rem;
-    flex-shrink: 0;
-    box-shadow: 0 0 30px rgba(0,200,255,0.1);
-  }
-  .founder-name {
-    font-family: var(--font-head);
-    font-size: 1.8rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .founder-role {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--cyan);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .founder-bio { color: var(--gray); line-height: 1.7; font-weight: 300; }
-  .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 48px; }
-  .value-card {
-    padding: 28px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-  }
-  .value-icon { font-size: 1.8rem; margin-bottom: 12px; }
-  .value-title { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-  .value-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--lime);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  transition: transform 0.3s var(--ease-back), box-shadow 0.3s;
+}
+.nav-logo:hover .logo-mark { transform: rotate(-8deg) scale(1.1); box-shadow: 0 0 24px rgba(163,230,53,0.5); }
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
 
-  /* ─── PRODUCTS PAGE ─────────────────────────────────────── */
-  .product-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: all 0.3s;
-  }
-  .product-card:hover { border-color: rgba(0,200,255,0.3); box-shadow: var(--glow-sm); transform: translateY(-6px); }
-  .product-card-header {
-    padding: 40px;
-    background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-  }
-  .product-emoji { font-size: 3rem; }
-  .product-status {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-  }
-  .status-active { background: rgba(0,229,160,0.15); color: var(--green); border: 1px solid rgba(0,229,160,0.3); }
-  .status-soon { background: rgba(0,200,255,0.1); color: var(--cyan); border: 1px solid var(--border); }
-  .product-card-body { padding: 40px; }
-  .product-card-name { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
-  .product-card-name span { color: var(--cyan); }
-  .product-card-desc { color: var(--gray); font-size: 0.93rem; line-height: 1.7; margin-bottom: 28px; }
-  .product-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .product-features li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.88rem;
-    color: var(--white);
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .product-features li:last-child { border-bottom: none; }
-  .feat-dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 8px var(--cyan); }
+.nav-center {
+  display: flex;
+  gap: 2px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 4px;
+}
+.nav-center a {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 100px;
+  transition: all 0.25s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-center a:hover, .nav-center a.active {
+  color: var(--ink);
+  background: var(--lime);
+}
 
-  /* ─── TECHNOLOGY PAGE ───────────────────────────────────── */
-  .tech-item {
-    padding: 40px;
-    border-bottom: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 32px;
-    transition: background 0.2s;
-  }
-  .tech-item:hover { background: var(--surface); }
-  .tech-icon-box {
-    width: 64px; height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--cyan-dim);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 1.8rem;
-    flex-shrink: 0;
-  }
-  .tech-name { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
-  .tech-desc { color: var(--gray); line-height: 1.7; font-weight: 300; margin-bottom: 16px; }
-  .tech-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tech-tag {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    padding: 4px 10px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    color: var(--gray);
-  }
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.btn-nav {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--indigo);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-back);
+  box-shadow: 0 0 20px rgba(99,102,241,0.3);
+}
+.btn-nav:hover { background: var(--indigo2); transform: scale(1.05); box-shadow: 0 0 40px rgba(99,102,241,0.5); }
 
-  /* ─── RESEARCH PAGE ─────────────────────────────────────── */
-  .research-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--surface);
-    transition: all 0.3s;
-  }
-  .research-card:hover { border-color: rgba(0,200,255,0.3); transform: translateY(-4px); box-shadow: var(--glow-sm); }
-  .research-card-top {
-    height: 8px;
-    background: linear-gradient(90deg, var(--cyan), rgba(0,200,255,0));
-  }
-  .research-card-body { padding: 32px; }
-  .research-num {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--cyan);
-    letter-spacing: 0.15em;
-    margin-bottom: 16px;
-    text-transform: uppercase;
-  }
-  .research-title { font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
-  .research-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.7; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 22px; height: 2px; background: var(--cream); display: block; transition: all 0.3s; }
 
-  /* ─── BLOG PAGE ─────────────────────────────────────────── */
-  .blog-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    overflow: hidden;
-    transition: all 0.3s;
-    display: flex;
-    flex-direction: column;
-  }
-  .blog-card:hover { border-color: rgba(0,200,255,0.3); transform: translateY(-4px); box-shadow: var(--glow-sm); }
-  .blog-img {
-    height: 180px;
-    background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-  .blog-img::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 60px;
-    background: linear-gradient(transparent, var(--surface));
-  }
-  .blog-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
-  .blog-cat {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--cyan);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .blog-title { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
-  .blog-excerpt { color: var(--gray); font-size: 0.86rem; line-height: 1.6; flex: 1; }
-  .blog-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-  .blog-date { font-family: var(--font-mono); font-size: 0.65rem; color: var(--gray2); letter-spacing: 0.08em; }
-  .blog-read { font-family: var(--font-mono); font-size: 0.65rem; color: var(--cyan); letter-spacing: 0.08em; }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: rgba(5,5,10,0.97);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border2);
+  padding: 24px 40px;
+  z-index: 999;
+  flex-direction: column;
+  gap: 6px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gray);
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mobile-menu a:hover { color: var(--lime); background: var(--lime-dim); }
 
-  /* ─── CONTACT PAGE ──────────────────────────────────────── */
-  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: start; }
-  .contact-info-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .contact-icon {
-    width: 44px; height: 44px;
-    background: var(--cyan-dim);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-  }
-  .contact-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--gray2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
-  .contact-value { color: var(--white); font-size: 0.95rem; }
-  .contact-value a { color: var(--cyan); text-decoration: none; }
-  .contact-form { display: flex; flex-direction: column; gap: 20px; }
-  .form-group { display: flex; flex-direction: column; gap: 8px; }
-  .form-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
-  .form-input, .form-textarea {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 14px 18px;
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    transition: all 0.2s;
-    outline: none;
-    resize: none;
-  }
-  .form-input:focus, .form-textarea:focus {
-    border-color: var(--cyan);
-    box-shadow: 0 0 0 3px rgba(0,200,255,0.1);
-  }
-  .form-input::placeholder, .form-textarea::placeholder { color: var(--gray2); }
-  .form-textarea { min-height: 140px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* ═══════════════════════════════════════
+   MAIN
+═══════════════════════════════════════ */
+main { padding-top: 72px; }
 
-  /* ─── FOOTER ────────────────────────────────────────────── */
-  footer {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    padding: 60px 0 30px;
-  }
-  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-  .footer-brand-name {
-    font-family: var(--font-head);
-    font-size: 1.4rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-  }
-  .footer-brand-name span { color: var(--cyan); }
-  .footer-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
-  .footer-col-title { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); margin-bottom: 20px; }
-  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .footer-links a { color: var(--gray); font-size: 0.88rem; text-decoration: none; transition: color 0.2s; cursor: pointer; }
-  .footer-links a:hover { color: var(--white); }
-  .footer-bottom { border-top: 1px solid var(--border); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; }
-  .footer-copy { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray2); letter-spacing: 0.08em; }
-  .footer-made { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray2); }
-  .footer-made span { color: var(--cyan); }
+/* ═══════════════════════════════════════
+   UTILS
+═══════════════════════════════════════ */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.container-wide { max-width: 1440px; margin: 0 auto; padding: 0 48px; }
 
-  /* ─── PAGE HEADER ───────────────────────────────────────── */
-  .page-header {
-    padding: 80px 0 60px;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, rgba(0,200,255,0.03) 0%, transparent 100%);
-  }
-  .breadcrumb {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    color: var(--gray2);
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .breadcrumb span { color: var(--cyan); }
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 20px;
+}
+.label::before { content: '◆'; font-size: 0.5rem; }
 
-  /* ─── FLOATING PARTICLES ────────────────────────────────── */
-  .particles {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .particle {
-    position: absolute;
-    width: 2px; height: 2px;
-    background: var(--cyan);
-    border-radius: 50%;
-    opacity: 0;
-    animation: particle-float linear infinite;
-  }
-  @keyframes particle-float {
-    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
-    10% { opacity: 0.6; }
-    90% { opacity: 0.6; }
-    100% { transform: translateY(-100px) translateX(60px); opacity: 0; }
-  }
+h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 900; line-height: 1.05; }
 
-  /* ─── SCROLL ANIMATIONS ─────────────────────────────────── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
+.section { padding: 120px 0; }
+.section-sm { padding: 80px 0; }
 
-  /* ─── RESPONSIVE ────────────────────────────────────────── */
-  @media (max-width: 1024px) {
-    .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .product-hero { grid-template-columns: 1fr; }
-    .product-hero-visual { height: 200px; }
-    .hero-visual { display: none; }
-  }
-  @media (max-width: 768px) {
-    .container { padding: 0 20px; }
-    nav { padding: 0 20px; }
-    .nav-links { display: none; }
-    .hamburger { display: flex; }
-    .grid-3 { grid-template-columns: 1fr; }
-    .grid-2 { grid-template-columns: 1fr; }
-    .grid-4 { grid-template-columns: 1fr 1fr; }
-    .hero-stats { gap: 24px; flex-wrap: wrap; }
-    .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
-    .vision-block { padding: 40px 24px; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .founder-card { flex-direction: column; }
-    .values-grid { grid-template-columns: 1fr; }
-    .product-hero-content { padding: 32px; }
-    .feature-list { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-    .hero-btns { flex-direction: column; align-items: flex-start; }
-    .section { padding: 60px 0; }
-    .form-row { grid-template-columns: 1fr; }
-    .tech-item { grid-template-columns: 1fr; gap: 16px; }
-  }
-  @media (max-width: 480px) {
-    .grid-4 { grid-template-columns: 1fr; }
-    .hero { min-height: auto; padding: 100px 0 60px; }
-  }
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.35s var(--ease-back);
+  text-decoration: none;
+  border: none;
+  font-weight: 700;
+}
+.btn-lime {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 4px 30px rgba(163,230,53,0.3);
+}
+.btn-lime:hover { background: var(--lime2); transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 50px rgba(163,230,53,0.5); }
 
-  /* ─── TERMINAL STYLE TEXT ───────────────────────────────── */
-  .mono-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gray2);
-  }
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--border2);
+}
+.btn-ghost:hover { border-color: rgba(163,230,53,0.5); color: var(--lime); transform: translateY(-3px); }
 
-  /* ─── NOTIFICATION TOAST ────────────────────────────────── */
-  #toast {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    background: var(--surface);
-    border: 1px solid var(--cyan);
-    border-radius: 8px;
-    padding: 16px 24px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--cyan);
-    z-index: 9998;
-    transform: translateY(100px);
-    opacity: 0;
-    transition: all 0.3s;
-    box-shadow: var(--glow-sm);
-  }
-  #toast.show { transform: translateY(0); opacity: 1; }
+.btn-indigo {
+  background: var(--indigo);
+  color: white;
+  box-shadow: 0 4px 30px rgba(99,102,241,0.3);
+}
+.btn-indigo:hover { background: var(--indigo2); transform: translateY(-3px); box-shadow: 0 8px 50px rgba(99,102,241,0.5); }
 
-  /* ─── LOADING BAR ───────────────────────────────────────── */
-  #progress {
-    position: fixed;
-    top: 0; left: 0;
-    height: 2px;
-    background: var(--cyan);
-    box-shadow: 0 0 12px var(--cyan);
-    z-index: 10000;
-    width: 0;
-    transition: width 0.3s;
-  }
+.btn-icon {
+  width: 44px; height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--cream);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-back);
+}
+.btn-icon:hover { background: var(--lime); color: var(--ink); transform: scale(1.1); }
 
-  /* ─── SECTION DIVIDERS ──────────────────────────────────── */
-  .section-header { margin-bottom: 64px; }
-  .section-header-flex { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 64px; flex-wrap: wrap; gap: 20px; }
+/* ═══════════════════════════════════════
+   HOME — HERO
+═══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 60px;
+}
+
+.hero-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 80% at 60% 40%, rgba(99,102,241,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 10% 80%, rgba(163,230,53,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 90% 10%, rgba(244,63,94,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Diagonal stripe texture */
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 40px,
+    rgba(99,102,241,0.02) 40px,
+    rgba(99,102,241,0.02) 41px
+  );
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.hero-left { flex: 1; max-width: 780px; }
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(163,230,53,0.08);
+  border: 1px solid rgba(163,230,53,0.2);
+  border-radius: 100px;
+  padding: 8px 18px;
+  margin-bottom: 40px;
+}
+.status-dot { width: 8px; height: 8px; background: var(--lime); border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.status-text {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--lime);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 11rem);
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  margin-bottom: 0;
+  color: var(--cream);
+  position: relative;
+}
+.hero-title .outline {
+  -webkit-text-stroke: 2px rgba(255,255,255,0.2);
+  color: transparent;
+}
+.hero-title .accent { color: var(--lime); }
+.hero-title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--indigo2);
+  font-size: 0.7em;
+}
+
+.hero-tagline {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: rgba(250,247,240,0.5);
+  font-weight: 300;
+  margin: 28px 0 40px;
+  max-width: 540px;
+  line-height: 1.7;
+  font-family: var(--font-head);
+}
+
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.hero-right {
+  flex-shrink: 0;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 80px;
+}
+
+/* Hero floating cards */
+.hero-card {
+  background: rgba(18,18,31,0.8);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 20px 24px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s var(--ease-back), border-color 0.3s;
+}
+.hero-card:hover { transform: translateX(-6px); border-color: var(--border); }
+.hero-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+.hero-card-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1;
+}
+.hero-card-sub {
+  font-size: 0.8rem;
+  color: rgba(250,247,240,0.4);
+  margin-top: 4px;
+}
+.hero-card.lime { border-color: rgba(163,230,53,0.3); background: rgba(163,230,53,0.05); }
+.hero-card.lime .hero-card-value { color: var(--lime); }
+.hero-card.indigo { border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.05); }
+.hero-card.indigo .hero-card-value { color: var(--indigo2); }
+
+/* Hero scroll indicator */
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 80px;
+}
+.scroll-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, var(--lime), transparent);
+}
+.scroll-text {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* Hero marquee */
+.hero-marquee {
+  margin-top: 80px;
+  border-top: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+  padding: 20px 0;
+  overflow: hidden;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.marquee-dot { width: 4px; height: 4px; background: var(--lime); border-radius: 50%; flex-shrink: 0; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════════════
+   WHAT WE DO — BENTO GRID
+═══════════════════════════════════════ */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
+}
+
+.bento-cell {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-expo);
+  position: relative;
+}
+.bento-cell:hover { border-color: var(--border); transform: translateY(-4px); }
+
+.bento-cell.span-5 { grid-column: span 5; }
+.bento-cell.span-7 { grid-column: span 7; }
+.bento-cell.span-4 { grid-column: span 4; }
+.bento-cell.span-8 { grid-column: span 8; }
+.bento-cell.span-6 { grid-column: span 6; }
+.bento-cell.span-3 { grid-column: span 3; }
+
+.bento-inner { padding: 36px; height: 100%; display: flex; flex-direction: column; }
+.bento-icon { font-size: 2.5rem; margin-bottom: 20px; }
+.bento-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--cream);
+}
+.bento-desc { font-size: 0.88rem; color: rgba(250,247,240,0.45); line-height: 1.7; font-weight: 400; }
+
+/* Special bento cells */
+.bento-cell.hero-cell {
+  background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(163,230,53,0.08) 100%);
+  border-color: rgba(99,102,241,0.2);
+}
+.bento-cell.lime-cell {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.bento-cell.lime-cell .bento-title { color: var(--ink); }
+.bento-cell.lime-cell .bento-desc { color: rgba(5,5,10,0.6); }
+.bento-cell.lime-cell .bento-icon { filter: none; }
+
+.bento-number {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: rgba(255,255,255,0.05);
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  line-height: 1;
+  pointer-events: none;
+}
+.bento-cell.lime-cell .bento-number { color: rgba(5,5,10,0.08); }
+
+/* Stats bento */
+.stat-big {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--lime);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+}
+
+/* Technology pills */
+.tech-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tech-pill {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  color: rgba(250,247,240,0.4);
+  transition: all 0.2s;
+}
+.tech-pill:hover { border-color: var(--indigo); color: var(--indigo2); }
+.tech-pill.active { border-color: rgba(163,230,53,0.4); color: var(--lime); background: var(--lime-dim); }
+
+/* ═══════════════════════════════════════
+   FEATURED PRODUCT
+═══════════════════════════════════════ */
+.product-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border2);
+  min-height: 600px;
+}
+
+.product-showcase-left {
+  padding: 64px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border2);
+}
+
+.product-showcase-right {
+  background: linear-gradient(135deg, var(--ink3) 0%, var(--surface2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.product-showcase-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 50%, rgba(99,102,241,0.12) 0%, transparent 70%);
+}
+
+.product-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(163,230,53,0.1);
+  border: 1px solid rgba(163,230,53,0.25);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--lime);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.badge-dot { width: 6px; height: 6px; background: var(--lime); border-radius: 50%; }
+
+.product-title-main {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.product-title-main em {
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: var(--indigo2);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.product-copy {
+  color: rgba(250,247,240,0.5);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  font-weight: 300;
+  margin-bottom: 32px;
+}
+
+.feat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.feat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: rgba(250,247,240,0.7);
+}
+.feat-check {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: var(--lime-dim);
+  border: 1px solid rgba(163,230,53,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.6rem;
+  color: var(--lime);
+}
+
+/* Floating device mockup */
+.device-mockup {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.device-screen {
+  width: 220px;
+  background: var(--ink);
+  border-radius: 32px;
+  border: 2px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 8px rgba(255,255,255,0.03),
+    0 40px 80px rgba(0,0,0,0.6),
+    0 0 60px rgba(99,102,241,0.2);
+  animation: deviceFloat 5s ease-in-out infinite;
+}
+@keyframes deviceFloat {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-16px) rotate(2deg); }
+}
+.device-notch {
+  width: 80px; height: 24px;
+  background: var(--ink2);
+  border-radius: 0 0 16px 16px;
+  margin: 0 auto;
+}
+.device-content { padding: 16px; }
+.device-row {
+  background: var(--surface2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 0.65rem;
+  color: rgba(250,247,240,0.5);
+  text-align: left;
+  font-family: var(--font-mono);
+}
+.device-row.alert {
+  background: rgba(163,230,53,0.1);
+  border: 1px solid rgba(163,230,53,0.2);
+  color: var(--lime);
+}
+.device-row.pulse-row {
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.2);
+  color: var(--indigo2);
+}
+.device-row .row-label { font-size: 0.55rem; opacity: 0.5; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.1em; }
+.device-row .row-val { font-weight: 700; font-size: 0.8rem; }
+
+.device-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(99,102,241,0.15);
+}
+.device-orbit-1 { width: 300px; height: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: spin 20s linear infinite; }
+.device-orbit-2 { width: 420px; height: 420px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: spin 30s linear infinite reverse; }
+@keyframes spin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.orbit-dot {
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--indigo);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--indigo);
+}
+.orbit-dot-lime {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--lime);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--lime);
+}
+
+/* ═══════════════════════════════════════
+   WHY SAIVION — HORIZONTAL SCROLL CARDS
+═══════════════════════════════════════ */
+.why-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scrollbar-width: none;
+}
+.why-strip::-webkit-scrollbar { display: none; }
+
+.why-card {
+  flex-shrink: 0;
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 32px;
+  transition: all 0.3s var(--ease-back);
+}
+.why-card:hover { border-color: var(--border); transform: translateY(-6px); }
+.why-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.why-icon { font-size: 1.8rem; margin-bottom: 16px; }
+.why-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; }
+.why-desc { font-size: 0.83rem; color: rgba(250,247,240,0.4); line-height: 1.7; font-weight: 300; }
+
+/* ═══════════════════════════════════════
+   VISION STATEMENT
+═══════════════════════════════════════ */
+.vision-section {
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.vision-section::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(99,102,241,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.vision-giant {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 8rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: rgba(255,255,255,0.06);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.vision-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-style: italic;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.5;
+  position: relative;
+}
+.vision-quote .highlight {
+  font-style: normal;
+  font-family: var(--font-head);
+  color: var(--lime);
+  font-weight: 800;
+  font-size: 0.9em;
+  background: var(--lime-dim);
+  padding: 2px 12px;
+  border-radius: 4px;
+}
+.vision-author {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 32px;
+}
+
+/* ═══════════════════════════════════════
+   CTA STRIP
+═══════════════════════════════════════ */
+.cta-strip {
+  background: var(--lime);
+  padding: 60px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.cta-strip-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.cta-strip-sub { font-size: 1rem; color: rgba(5,5,10,0.55); font-weight: 400; margin-top: 8px; }
+.btn-dark {
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-back);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+.btn-dark:hover { transform: scale(1.06); box-shadow: 0 8px 40px rgba(0,0,0,0.4); }
+
+/* ═══════════════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════════════ */
+.about-hero {
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.about-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.founder-visual {
+  position: relative;
+}
+.founder-frame {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, var(--surface2) 0%, var(--ink3) 100%);
+  border-radius: 24px;
+  border: 1px solid var(--border2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.founder-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 30%, rgba(99,102,241,0.1) 0%, transparent 60%);
+}
+.founder-avatar-big {
+  font-size: 5rem;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(99,102,241,0.3));
+}
+.founder-name-frame {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  z-index: 1;
+}
+.founder-role-frame {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lime);
+  z-index: 1;
+}
+
+.founder-corner-badge {
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  width: 90px;
+  height: 90px;
+  background: var(--indigo);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px rgba(99,102,241,0.4);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: white;
+  text-align: center;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 60px;
+}
+.mv-card {
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.mv-card.mission { background: var(--indigo); }
+.mv-card.vision  { background: var(--surface); border: 1px solid var(--border2); }
+.mv-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 12px;
+}
+.mv-card.mission .mv-card-label { color: rgba(255,255,255,0.6); }
+.mv-card.vision  .mv-card-label { color: var(--lime); }
+.mv-card-text { font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+.mv-card.mission .mv-card-text { color: rgba(255,255,255,0.85); }
+.mv-card.vision  .mv-card-text { color: rgba(250,247,240,0.6); }
+.mv-bg-letter {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  position: absolute;
+  bottom: -20px;
+  right: 10px;
+  opacity: 0.06;
+  line-height: 1;
+}
+
+.values-section { margin-top: 80px; }
+.values-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.value-item {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 28px;
+  transition: all 0.3s var(--ease-back);
+}
+.value-item:hover { border-color: var(--border); transform: translateY(-4px); }
+.value-em { font-size: 1.8rem; margin-bottom: 14px; }
+.value-name { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; }
+.value-text { font-size: 0.8rem; color: rgba(250,247,240,0.4); line-height: 1.6; font-weight: 300; }
+
+/* ═══════════════════════════════════════
+   PRODUCTS PAGE
+═══════════════════════════════════════ */
+.products-hero { padding: 80px 0 60px; }
+
+.product-main-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+.product-main-header {
+  padding: 48px 56px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(163,230,53,0.05) 100%);
+  border-bottom: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.product-main-name {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+.product-main-name span { color: var(--lime); }
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pill-active { background: rgba(163,230,53,0.1); border: 1px solid rgba(163,230,53,0.3); color: var(--lime); }
+.pill-soon   { background: rgba(99,102,241,0.1);  border: 1px solid rgba(99,102,241,0.3);  color: var(--indigo2); }
+
+.product-main-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0;
+}
+.product-main-info { padding: 48px 56px; border-right: 1px solid var(--border2); }
+.product-main-sidebar { padding: 48px 40px; }
+.product-desc-text {
+  color: rgba(250,247,240,0.5);
+  font-size: 1rem;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 32px;
+}
+.features-checklist { display: flex; flex-direction: column; gap: 14px; }
+.feat-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: rgba(250,247,240,0.75);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border2);
+}
+.feat-check-row:last-child { border-bottom: none; padding-bottom: 0; }
+.fc-icon {
+  width: 24px; height: 24px;
+  background: var(--lime-dim);
+  border: 1px solid rgba(163,230,53,0.3);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--lime);
+  flex-shrink: 0;
+}
+.sidebar-label { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray); margin-bottom: 12px; }
+.sidebar-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.sidebar-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--ink3);
+  border: 1px solid var(--border2);
+  color: rgba(250,247,240,0.4);
+}
+.target-box {
+  background: var(--ink3);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 24px;
+  font-size: 0.88rem;
+  color: rgba(250,247,240,0.45);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.coming-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.coming-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-expo);
+}
+.coming-card:hover { border-color: var(--border); transform: translateY(-6px); }
+.coming-card-top {
+  padding: 36px 36px 24px;
+  border-bottom: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.coming-emoji { font-size: 2.4rem; }
+.coming-card-body { padding: 28px 36px 36px; }
+.coming-name { font-size: 1.4rem; font-weight: 900; margin-bottom: 10px; }
+.coming-name span { color: var(--indigo2); }
+.coming-desc { font-size: 0.85rem; color: rgba(250,247,240,0.4); line-height: 1.7; margin-bottom: 20px; font-weight: 300; }
+.coming-feats { display: flex; flex-direction: column; gap: 8px; }
+.coming-feat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: rgba(250,247,240,0.5);
+}
+.cf-dot { width: 5px; height: 5px; background: var(--indigo); border-radius: 50%; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   TECHNOLOGY PAGE
+═══════════════════════════════════════ */
+.tech-page-hero { padding: 80px 0 60px; }
+
+.tech-accordion { border: 1px solid var(--border2); border-radius: 20px; overflow: hidden; }
+.tech-row {
+  padding: 36px 48px;
+  border-bottom: 1px solid var(--border2);
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 32px;
+  align-items: start;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+.tech-row:last-child { border-bottom: none; }
+.tech-row:hover { background: rgba(255,255,255,0.02); }
+.tech-row.open { background: rgba(99,102,241,0.04); }
+.tech-icon-wrap {
+  width: 56px; height: 56px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.tech-row.open .tech-icon-wrap { background: var(--indigo); border-color: var(--indigo); }
+.tech-row-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+.tech-row-short { font-size: 0.85rem; color: rgba(250,247,240,0.4); font-weight: 300; }
+.tech-row-detail {
+  font-size: 0.88rem;
+  color: rgba(250,247,240,0.5);
+  line-height: 1.8;
+  margin-top: 16px;
+  font-weight: 300;
+  max-width: 600px;
+  display: none;
+}
+.tech-row.open .tech-row-detail { display: block; }
+.tech-toggle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--gray);
+  transition: all 0.3s var(--ease-back);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.tech-row.open .tech-toggle { background: var(--lime); color: var(--ink); transform: rotate(45deg); }
+
+/* ═══════════════════════════════════════
+   RESEARCH PAGE
+═══════════════════════════════════════ */
+.research-hero { padding: 80px 0 60px; }
+
+.research-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+
+.research-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.r-card {
+  border-radius: 20px;
+  padding: 40px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-expo);
+}
+.r-card:hover { transform: translateY(-6px); border-color: var(--border); }
+.r-card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.r-card:nth-child(1) .r-card-accent { background: linear-gradient(90deg, var(--indigo), transparent); }
+.r-card:nth-child(2) .r-card-accent { background: linear-gradient(90deg, var(--lime), transparent); }
+.r-card:nth-child(3) .r-card-accent { background: linear-gradient(90deg, var(--rose), transparent); }
+.r-card:nth-child(4) .r-card-accent { background: linear-gradient(90deg, var(--teal), transparent); }
+.r-card-num {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: rgba(255,255,255,0.04);
+  position: absolute;
+  bottom: 10px; right: 20px;
+  line-height: 1;
+}
+.r-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.r-card:nth-child(1) .r-card-tag { color: var(--indigo2); }
+.r-card:nth-child(2) .r-card-tag { color: var(--lime); }
+.r-card:nth-child(3) .r-card-tag { color: var(--rose); }
+.r-card:nth-child(4) .r-card-tag { color: var(--teal); }
+.r-card-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 14px; line-height: 1.3; }
+.r-card-desc { font-size: 0.85rem; color: rgba(250,247,240,0.45); line-height: 1.75; font-weight: 300; }
+
+.research-principles { margin-top: 80px; }
+.principles-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.principle-card {
+  padding: 36px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  transition: all 0.3s var(--ease-back);
+}
+.principle-card:hover { transform: translateY(-4px); border-color: var(--border); }
+.principle-icon { font-size: 2rem; margin-bottom: 16px; }
+.principle-name { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+.principle-text { font-size: 0.83rem; color: rgba(250,247,240,0.4); line-height: 1.7; font-weight: 300; }
+
+/* ═══════════════════════════════════════
+   BLOG PAGE
+═══════════════════════════════════════ */
+.blog-hero { padding: 80px 0 60px; }
+
+.blog-featured {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.blog-big-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-expo);
+  cursor: pointer;
+}
+.blog-big-card:hover { border-color: var(--border); transform: translateY(-4px); }
+.blog-big-img {
+  height: 240px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.2) 0%, rgba(163,230,53,0.1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  border-bottom: 1px solid var(--border2);
+  position: relative;
+  overflow: hidden;
+}
+.blog-big-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 100%, rgba(99,102,241,0.15) 0%, transparent 60%);
+}
+.blog-big-body { padding: 36px; }
+.blog-cat-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--lime);
+  margin-bottom: 14px;
+}
+.blog-card-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+.blog-card-excerpt { font-size: 0.85rem; color: rgba(250,247,240,0.45); line-height: 1.7; font-weight: 300; }
+.blog-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border2); }
+.blog-date { font-family: var(--font-mono); font-size: 0.6rem; color: var(--gray); letter-spacing: 0.1em; }
+.read-link { font-family: var(--font-mono); font-size: 0.6rem; color: var(--lime); letter-spacing: 0.08em; }
+
+.blog-side { display: flex; flex-direction: column; gap: 16px; }
+.blog-sm-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-back);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.blog-sm-card:hover { border-color: var(--border); transform: translateX(4px); }
+.blog-sm-icon { font-size: 1.6rem; flex-shrink: 0; }
+.blog-sm-cat { font-family: var(--font-mono); font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--indigo2); margin-bottom: 6px; }
+.blog-sm-title { font-size: 0.9rem; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+.blog-sm-date { font-family: var(--font-mono); font-size: 0.57rem; color: var(--gray); }
+
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.blog-grid-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-expo);
+}
+.blog-grid-card:hover { border-color: var(--border); transform: translateY(-4px); }
+.blog-grid-img {
+  height: 140px;
+  background: linear-gradient(135deg, var(--ink3) 0%, var(--surface2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  border-bottom: 1px solid var(--border2);
+}
+.blog-grid-body { padding: 24px; }
+
+/* ═══════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════ */
+.contact-hero { padding: 80px 0 60px; }
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.ci-row {
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--border2);
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  transition: background 0.2s;
+}
+.ci-row:last-child { border-bottom: none; }
+.ci-row:hover { background: rgba(255,255,255,0.02); }
+.ci-icon {
+  width: 44px; height: 44px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.ci-label { font-family: var(--font-mono); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray); margin-bottom: 5px; }
+.ci-value { font-size: 0.9rem; color: var(--cream); }
+.ci-value a { color: var(--lime); text-decoration: none; }
+.ci-value a:hover { text-decoration: underline; }
+
+.open-for {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--lime-dim);
+  border: 1px solid rgba(163,230,53,0.2);
+  border-radius: 16px;
+}
+.open-label { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--lime); margin-bottom: 14px; }
+.open-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.open-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  background: rgba(163,230,53,0.1);
+  border: 1px solid rgba(163,230,53,0.25);
+  border-radius: 100px;
+  color: var(--lime);
+}
+
+.contact-form-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  padding: 52px;
+}
+.form-title { font-size: 1.8rem; font-weight: 900; margin-bottom: 32px; }
+.form-title span { color: var(--lime); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-field.full { grid-column: 1 / -1; }
+.fl { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(250,247,240,0.35); }
+.fi {
+  background: var(--ink3);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: var(--cream);
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.25s;
+  resize: none;
+}
+.fi::placeholder { color: rgba(250,247,240,0.2); }
+.fi:focus { border-color: rgba(163,230,53,0.4); box-shadow: 0 0 0 3px rgba(163,230,53,0.06); }
+.fi-textarea { min-height: 130px; }
+.submit-row { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.submit-note { font-size: 0.75rem; color: rgba(250,247,240,0.25); font-family: var(--font-mono); }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background: var(--ink2);
+  border-top: 1px solid var(--border2);
+}
+.footer-top {
+  padding: 80px 0 60px;
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr;
+  gap: 60px;
+}
+.footer-brand { }
+.footer-logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.footer-logo-mark {
+  width: 32px; height: 32px;
+  background: var(--lime);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.footer-logo-name { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.08em; color: var(--cream); }
+.footer-brand-desc { font-size: 0.85rem; color: rgba(250,247,240,0.35); line-height: 1.7; max-width: 300px; font-weight: 300; }
+.footer-location { font-family: var(--font-mono); font-size: 0.62rem; color: var(--gray); letter-spacing: 0.08em; margin-top: 20px; }
+
+.footer-col-head { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--lime); margin-bottom: 20px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.85rem; color: rgba(250,247,240,0.35); text-decoration: none; cursor: pointer; transition: color 0.2s; font-weight: 400; }
+.footer-links a:hover { color: var(--cream); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border2);
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy { font-family: var(--font-mono); font-size: 0.62rem; color: rgba(250,247,240,0.2); letter-spacing: 0.08em; }
+.footer-made { font-family: var(--font-mono); font-size: 0.62rem; color: rgba(250,247,240,0.2); }
+.footer-made span { color: var(--lime); }
+
+/* ═══════════════════════════════════════
+   PAGE HEADER SHARED
+═══════════════════════════════════════ */
+.page-head {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--border2);
+  position: relative;
+  overflow: hidden;
+}
+.page-head::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse 80% 80% at 100% 0%, rgba(99,102,241,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 20px;
+}
+.breadcrumb span { color: var(--lime); }
+.page-h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  max-width: 700px;
+  margin-bottom: 20px;
+}
+.page-lead {
+  font-size: 1rem;
+  color: rgba(250,247,240,0.45);
+  max-width: 540px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+#toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 99990;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 16px 28px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.4s var(--ease-back);
+  box-shadow: 0 8px 40px rgba(163,230,53,0.3);
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+
+/* ═══════════════════════════════════════
+   REVEAL ANIMATIONS
+═══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-top { flex-direction: column; }
+  .hero-right { width: 100%; flex-direction: row; }
+  .hero-card { flex: 1; }
+  .bento-cell.span-5 { grid-column: span 12; }
+  .bento-cell.span-7 { grid-column: span 12; }
+  .bento-cell.span-4 { grid-column: span 6; }
+  .bento-cell.span-8 { grid-column: span 12; }
+  .bento-cell.span-3 { grid-column: span 6; }
+  .product-showcase { grid-template-columns: 1fr; }
+  .about-hero-inner { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .blog-featured { grid-template-columns: 1fr; }
+  .research-header-grid { grid-template-columns: 1fr; }
+  .values-row { grid-template-columns: repeat(2, 1fr); }
+  #cursor, #cursor-ring { display: none; }
+  body { cursor: auto; }
+}
+@media (max-width: 768px) {
+  .container, .container-wide { padding: 0 20px; }
+  nav { padding: 0 20px; }
+  .nav-center { display: none; }
+  .hamburger { display: flex; }
+  .nav-cta .btn-nav { display: none; }
+  .hero-right { display: none; }
+  .grid-3-col, .grid-4-col { grid-template-columns: 1fr !important; }
+  .bento-cell.span-4, .bento-cell.span-3, .bento-cell.span-6 { grid-column: span 12; }
+  .product-main-body { grid-template-columns: 1fr; }
+  .product-main-info { border-right: none; border-bottom: 1px solid var(--border2); }
+  .coming-grid { grid-template-columns: 1fr; }
+  .research-cards { grid-template-columns: 1fr; }
+  .principles-row { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .mission-vision-grid { grid-template-columns: 1fr; }
+  .values-row { grid-template-columns: 1fr; }
+  .cta-strip { flex-direction: column; text-align: center; padding: 48px 24px; }
+  .contact-form-wrap { padding: 32px 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .section { padding: 80px 0; }
+  .tech-row { grid-template-columns: 1fr; }
+  .tech-icon-wrap { display: none; }
+}
 </style>
 </head>
 <body>
 
-<div id="progress"></div>
-<div id="toast">✓ Message sent successfully</div>
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
 
-<!-- ─── NAVIGATION ─────────────────────────────────────── -->
-<nav>
-  <a class="nav-logo" onclick="navigate('home')">
-    <div class="logo-dot"></div>
-    Saivion<span>.</span>
-  </a>
-  <ul class="nav-links">
-    <li><a onclick="navigate('home')" data-page="home">Home</a></li>
-    <li><a onclick="navigate('about')" data-page="about">About</a></li>
-    <li><a onclick="navigate('products')" data-page="products">Products</a></li>
-    <li><a onclick="navigate('technology')" data-page="technology">Technology</a></li>
-    <li><a onclick="navigate('research')" data-page="research">Research</a></li>
-    <li><a onclick="navigate('blog')" data-page="blog">Blog</a></li>
-    <li><a onclick="navigate('contact')" data-page="contact" class="btn btn-primary" style="padding:8px 16px">Contact</a></li>
-  </ul>
-  <div class="hamburger" onclick="toggleMobile()" id="hamburger">
-    <span></span><span></span><span></span>
+<!-- Background Canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Toast -->
+<div id="toast">✓ Message sent!</div>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="navigate('home')">
+    <div class="logo-mark">S</div>
+    <span class="logo-name">SAIVION</span>
+  </div>
+
+  <div class="nav-center">
+    <a onclick="navigate('home')"       data-page="home"       class="active">Home</a>
+    <a onclick="navigate('about')"      data-page="about">About</a>
+    <a onclick="navigate('products')"   data-page="products">Products</a>
+    <a onclick="navigate('technology')" data-page="technology">Technology</a>
+    <a onclick="navigate('research')"   data-page="research">Research</a>
+    <a onclick="navigate('blog')"       data-page="blog">Blog</a>
+  </div>
+
+  <div class="nav-cta">
+    <button class="btn-nav" onclick="navigate('contact')">Get in touch</button>
+    <div class="hamburger" onclick="toggleMobile()" id="ham">
+      <span></span><span></span><span></span>
+    </div>
   </div>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a onclick="navigate('home'); toggleMobile()">Home</a>
-  <a onclick="navigate('about'); toggleMobile()">About</a>
-  <a onclick="navigate('products'); toggleMobile()">Products</a>
-  <a onclick="navigate('technology'); toggleMobile()">Technology</a>
-  <a onclick="navigate('research'); toggleMobile()">Research</a>
-  <a onclick="navigate('blog'); toggleMobile()">Blog</a>
-  <a onclick="navigate('contact'); toggleMobile()">Contact</a>
+  <a onclick="navigate('home'); closeMobile()">Home</a>
+  <a onclick="navigate('about'); closeMobile()">About</a>
+  <a onclick="navigate('products'); closeMobile()">Products</a>
+  <a onclick="navigate('technology'); closeMobile()">Technology</a>
+  <a onclick="navigate('research'); closeMobile()">Research</a>
+  <a onclick="navigate('blog'); closeMobile()">Blog</a>
+  <a onclick="navigate('contact'); closeMobile()">Contact</a>
 </div>
 
 <main>
 
-<!-- ═══════════════════════════════════════════════════════ -->
-<!--  HOME PAGE                                              -->
-<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
 <div id="page-home" class="page active">
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="particles" id="particles"></div>
-    <div class="hero-visual">
-      <div class="hero-circle"></div>
-      <div class="hero-circle"></div>
-      <div class="hero-circle"></div>
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-texture"></div>
+    <div class="container hero-inner">
+
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="hero-status reveal">
+            <span class="status-dot"></span>
+            <span class="status-text">Now Building — Saivion Care v1.0</span>
+          </div>
+
+          <h1 class="hero-title reveal reveal-delay-1">
+            <span class="outline">INTELLI</span><span class="accent">GENT</span><br>
+            <span class="serif">technology</span><br>
+            FOR LIFE<span class="accent">.</span>
+          </h1>
+
+          <p class="hero-tagline reveal reveal-delay-2">
+            We build AI-powered software and embedded systems that improve safety, health, and daily living — making the future more human.
+          </p>
+
+          <div class="hero-actions reveal reveal-delay-3">
+            <button class="btn btn-lime" onclick="navigate('products')">
+              Explore Products
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-ghost" onclick="navigate('about')">Our Story</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card lime reveal">
+            <div class="hero-card-label">Company Focus</div>
+            <div class="hero-card-value">AI + IoT</div>
+            <div class="hero-card-sub">Embedded intelligence</div>
+          </div>
+          <div class="hero-card indigo reveal reveal-delay-1">
+            <div class="hero-card-label">Flagship Product</div>
+            <div class="hero-card-value">Saivion Care</div>
+            <div class="hero-card-sub">Elderly safety system</div>
+          </div>
+          <div class="hero-card reveal reveal-delay-2">
+            <div class="hero-card-label">Based in</div>
+            <div class="hero-card-value" style="font-size:1rem;margin-top:4px">Kokkola, Finland 🇫🇮</div>
+            <div class="hero-card-sub">Founded 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll reveal">
+        <div class="scroll-line"></div>
+        <span class="scroll-text">Scroll to explore</span>
+      </div>
     </div>
-    <div class="container hero-content">
-      <div class="hero-eyebrow">
-        <div class="hero-eyebrow-line"></div>
-        <span class="hero-eyebrow-text">Saivion Technologies — Est. 2024</span>
-      </div>
-      <h1 class="hero-title">Saivion</h1>
-      <p class="hero-subtitle">Intelligent Technology for Everyday Life</p>
-      <p class="hero-desc">We build AI-powered software and embedded systems that improve safety, health, and daily living — making the future more human.</p>
-      <div class="hero-btns">
-        <button class="btn btn-primary" onclick="navigate('products')">
-          View Products <span class="arrow">→</span>
-        </button>
-        <button class="btn btn-outline" onclick="navigate('contact')">
-          Contact Us
-        </button>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-num">AI</div>
-          <div class="stat-label">Powered Systems</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">1+</div>
-          <div class="stat-label">Active Products</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">∞</div>
-          <div class="stat-label">Potential Impact</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">FI</div>
-          <div class="stat-label">Based in Finland</div>
-        </div>
+
+    <!-- Marquee -->
+    <div class="hero-marquee" style="position:absolute;bottom:0;left:0;right:0">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span>Artificial Intelligence</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Embedded Systems</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Smart Monitoring</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Healthcare Technology</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>IoT Devices</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Machine Learning</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Saivion Care</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Edge Computing</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Kokkola Finland</span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span>Artificial Intelligence</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Embedded Systems</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Smart Monitoring</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Healthcare Technology</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>IoT Devices</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Machine Learning</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Saivion Care</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Edge Computing</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Kokkola Finland</span>
       </div>
     </div>
   </section>
 
-  <hr class="divider">
-
-  <!-- WHAT WE DO -->
+  <!-- WHAT WE DO — BENTO -->
   <section class="section">
     <div class="container">
-      <div class="section-header reveal">
-        <div class="tag">What We Do</div>
-        <h2 class="section-title">Building Intelligent Systems<br>for the <span class="cyan">Real World</span></h2>
-        <p class="lead">Three focused areas where technology meets human need — creating solutions that are smart, reliable, and meaningful.</p>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:20px">
+        <div class="reveal">
+          <div class="label">What We Do</div>
+          <h2 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-0.02em;line-height:1.05">Three Pillars of<br><span style="color:var(--indigo2)">Intelligent</span> Design</h2>
+        </div>
+        <button class="btn btn-ghost reveal" onclick="navigate('technology')">See all technology →</button>
       </div>
-      <div class="grid-3">
-        <div class="card reveal">
-          <div class="what-icon">🧠</div>
-          <div class="what-title">Artificial Intelligence</div>
-          <p class="what-desc">Building smart systems that analyze data and help people make better decisions. From machine learning models to intelligent automation, we make AI practical and accessible.</p>
+
+      <div class="bento-grid">
+        <!-- AI Card - large -->
+        <div class="bento-cell hero-cell span-7 reveal">
+          <div class="bento-inner">
+            <div class="bento-icon">🧠</div>
+            <div class="bento-title">Artificial Intelligence</div>
+            <div class="bento-desc">Building smart systems that analyze data and help people make better decisions. From trained ML models to real-time inference — AI that's practical, not theoretical.</div>
+            <div class="tech-pills" style="margin-top:auto;padding-top:24px">
+              <span class="tech-pill active">Machine Learning</span>
+              <span class="tech-pill active">Deep Learning</span>
+              <span class="tech-pill">NLP</span>
+              <span class="tech-pill">Computer Vision</span>
+            </div>
+          </div>
+          <div class="bento-number">01</div>
         </div>
-        <div class="card reveal">
-          <div class="what-icon">⚡</div>
-          <div class="what-title">Embedded Systems</div>
-          <p class="what-desc">Developing intelligent hardware devices powered by sensors and AI. We create the bridge between physical environments and digital intelligence — seamlessly and efficiently.</p>
+
+        <!-- Stats stacked -->
+        <div class="bento-cell span-5 reveal reveal-delay-1" style="display:flex;flex-direction:column;gap:16px;background:transparent;border:none;padding:0">
+          <div class="bento-cell lime-cell" style="flex:1">
+            <div class="bento-inner">
+              <div class="stat-big" style="color:var(--ink)">AI</div>
+              <div class="stat-label" style="color:rgba(5,5,10,0.5)">Powered Core</div>
+              <div class="bento-desc" style="margin-top:8px;color:rgba(5,5,10,0.6);font-size:0.8rem">Every product runs intelligent systems</div>
+            </div>
+            <div class="bento-number" style="color:rgba(5,5,10,0.06)">★</div>
+          </div>
+          <div class="bento-cell" style="flex:1">
+            <div class="bento-inner">
+              <div class="stat-big">🇫🇮</div>
+              <div class="stat-label">Finland-Built</div>
+              <div class="bento-desc" style="margin-top:8px;font-size:0.8rem">Designed & developed in Kokkola</div>
+            </div>
+          </div>
         </div>
-        <div class="card reveal">
-          <div class="what-icon">🛡️</div>
-          <div class="what-title">Smart Monitoring</div>
-          <p class="what-desc">Creating technology that improves safety, healthcare, and daily life. Real-time awareness, predictive alerts, and peace of mind — powered by intelligent systems.</p>
+
+        <!-- Embedded Systems -->
+        <div class="bento-cell span-4 reveal reveal-delay-1">
+          <div class="bento-inner">
+            <div class="bento-icon">⚡</div>
+            <div class="bento-title">Embedded Systems</div>
+            <div class="bento-desc">Intelligent hardware powered by sensors and AI. The bridge between physical reality and digital intelligence — built for reliability.</div>
+          </div>
+          <div class="bento-number">02</div>
+        </div>
+
+        <!-- Smart Monitoring -->
+        <div class="bento-cell span-5 reveal reveal-delay-2">
+          <div class="bento-inner">
+            <div class="bento-icon">🛡️</div>
+            <div class="bento-title">Smart Monitoring</div>
+            <div class="bento-desc">Technology that watches, learns, and acts — improving safety and daily life. Awareness without intrusion, powered by intelligent algorithms.</div>
+          </div>
+          <div class="bento-number">03</div>
+        </div>
+
+        <!-- Tag cloud cell -->
+        <div class="bento-cell span-3 reveal reveal-delay-3" style="background:rgba(99,102,241,0.06);border-color:rgba(99,102,241,0.2)">
+          <div class="bento-inner" style="justify-content:center;align-items:center;text-align:center">
+            <div style="font-size:2rem;margin-bottom:12px">✦</div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;letter-spacing:0.05em;color:var(--indigo2);line-height:1.2">Built for<br>Humans</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
-
-  <hr class="divider">
 
   <!-- FEATURED PRODUCT -->
-  <section class="section">
+  <section class="section" style="padding-top:0">
     <div class="container">
-      <div class="section-header reveal">
-        <div class="tag">Featured Product</div>
-        <h2 class="section-title">Our First Innovation</h2>
+      <div style="margin-bottom:48px" class="reveal">
+        <div class="label">Featured Product</div>
+        <h2 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-0.02em">Our First <span style="font-family:var(--font-serif);font-style:italic;color:var(--indigo2);font-weight:400">Innovation</span></h2>
       </div>
-      <div class="product-hero reveal">
-        <div class="product-hero-content">
-          <p class="mono-label" style="margin-bottom:16px">Saivion Care — v1.0</p>
-          <h3 class="product-name">Saivion <span>Care</span></h3>
-          <p class="product-tagline">Caring intelligence, always present.</p>
-          <p class="product-desc">An AI-assisted monitoring system designed to help elderly people live safely and independently at home — while giving families the peace of mind they deserve.</p>
-          <ul class="feature-list">
-            <li>Medication reminders</li>
-            <li>Emergency alerts</li>
-            <li>Health activity monitoring</li>
-            <li>Family notifications</li>
-          </ul>
-          <button class="btn btn-primary" onclick="navigate('products')">Learn More <span class="arrow">→</span></button>
+
+      <div class="product-showcase reveal">
+        <div class="product-showcase-left">
+          <div>
+            <div class="product-badge"><span class="badge-dot"></span>Active Development — v1.0</div>
+            <h3 class="product-title-main">Saivion <em>Care</em></h3>
+            <p class="product-copy">An AI-assisted monitoring system designed to help elderly people live safely and independently at home — while giving families the peace of mind they deserve, 24/7.</p>
+            <div class="feat-grid">
+              <div class="feat-item"><div class="feat-check">✓</div>Medication reminders</div>
+              <div class="feat-item"><div class="feat-check">✓</div>Emergency alerts</div>
+              <div class="feat-item"><div class="feat-check">✓</div>Health monitoring</div>
+              <div class="feat-item"><div class="feat-check">✓</div>Family notifications</div>
+              <div class="feat-item"><div class="feat-check">✓</div>Fall detection</div>
+              <div class="feat-item"><div class="feat-check">✓</div>Pattern learning</div>
+            </div>
+          </div>
+          <button class="btn btn-lime" onclick="navigate('products')">
+            Full Product Details
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
         </div>
-        <div class="product-hero-visual">
-          <div class="care-icon-display">🏥</div>
+
+        <div class="product-showcase-right">
+          <!-- Orbiting rings -->
+          <div class="device-orbit device-orbit-1">
+            <div class="orbit-dot" style="top:0;left:50%;transform:translate(-50%,-50%)"></div>
+          </div>
+          <div class="device-orbit device-orbit-2">
+            <div class="orbit-dot-lime" style="bottom:15%;right:5%;"></div>
+          </div>
+
+          <!-- Phone mockup -->
+          <div class="device-mockup">
+            <div class="device-screen">
+              <div class="device-notch"></div>
+              <div class="device-content">
+                <div class="device-row">
+                  <div class="row-label">Status</div>
+                  <div class="row-val" style="color:var(--lime)">All systems normal</div>
+                </div>
+                <div class="device-row alert">
+                  <div class="row-label">Medication</div>
+                  <div class="row-val">8:00 AM reminder ✓</div>
+                </div>
+                <div class="device-row pulse-row">
+                  <div class="row-label">Heart Rate</div>
+                  <div class="row-val">72 bpm · Normal</div>
+                </div>
+                <div class="device-row">
+                  <div class="row-label">Activity</div>
+                  <div class="row-val" style="color:rgba(250,247,240,0.6)">Active — Kitchen</div>
+                </div>
+                <div class="device-row" style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.15)">
+                  <div class="row-label" style="color:var(--rose)">Emergency</div>
+                  <div class="row-val" style="color:rgba(250,247,240,0.3)">No alerts today</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <hr class="divider">
-
   <!-- WHY SAIVION -->
-  <section class="section">
+  <section class="section" style="padding-top:0">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start" class="reveal">
-        <div>
-          <div class="tag">Why Saivion</div>
-          <h2 class="section-title">Technology That Actually <span class="cyan">Matters</span></h2>
-          <p class="lead">We build with purpose. Every system, every line of code — designed for real people with real needs.</p>
+      <div style="margin-bottom:48px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px">
+        <div class="reveal">
+          <div class="label">Why Saivion</div>
+          <h2 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-0.02em">Technology That<br><span style="color:var(--lime)">Actually Matters</span></h2>
         </div>
-        <div>
-          <div class="why-item">
-            <span class="why-num">01</span>
-            <div class="why-text">
-              <h4>Human-Focused Technology</h4>
-              <p>Every product we build starts with a human problem. Technology is the solution, never the goal.</p>
-            </div>
-          </div>
-          <div class="why-item">
-            <span class="why-num">02</span>
-            <div class="why-text">
-              <h4>Practical AI Solutions</h4>
-              <p>We apply artificial intelligence where it creates real, measurable impact — not just for the sake of it.</p>
-            </div>
-          </div>
-          <div class="why-item">
-            <span class="why-num">03</span>
-            <div class="why-text">
-              <h4>Reliable Smart Systems</h4>
-              <p>Reliability is non-negotiable. Our embedded systems and AI tools are built to work when it matters most.</p>
-            </div>
-          </div>
-          <div class="why-item" style="border-bottom:none">
-            <span class="why-num">04</span>
-            <div class="why-text">
-              <h4>Innovation for Everyday Life</h4>
-              <p>We believe breakthrough technology should improve ordinary days — not just extraordinary moments.</p>
-            </div>
-          </div>
+      </div>
+      <div class="why-strip">
+        <div class="why-card reveal">
+          <div class="why-num">01</div>
+          <div class="why-icon">🎯</div>
+          <div class="why-title">Human-Focused Technology</div>
+          <div class="why-desc">Every product begins with a human problem. Technology is the solution, never the goal. We build for people first.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-num">02</div>
+          <div class="why-icon">🔬</div>
+          <div class="why-title">Practical AI Solutions</div>
+          <div class="why-desc">We apply AI where it creates real, measurable impact — not for the sake of buzzwords, but for tangible results.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-num">03</div>
+          <div class="why-icon">🛡️</div>
+          <div class="why-title">Reliable Smart Systems</div>
+          <div class="why-desc">Reliability is non-negotiable. Our embedded systems are built to work when it matters most — in safety-critical moments.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-num">04</div>
+          <div class="why-icon">🚀</div>
+          <div class="why-title">Innovation for Everyday Life</div>
+          <div class="why-desc">Breakthrough technology should improve ordinary days, not just extraordinary ones. We design for daily life.</div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">05</div>
+          <div class="why-icon">🌍</div>
+          <div class="why-title">Built to Scale</div>
+          <div class="why-desc">Starting in Finland, thinking globally. Our architecture is designed for the world from day one.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- VISION -->
-  <section class="section-sm">
+  <div class="vision-section">
+    <div class="vision-giant">SAIVION</div>
     <div class="container">
-      <div class="vision-block reveal">
-        <div class="tag" style="margin-bottom:32px">Our Vision</div>
-        <p class="vision-quote">"Our mission is to create <span class="accent">intelligent systems</span> that make technology more useful, reliable, and accessible for <span class="accent">everyday life.</span>"</p>
+      <div class="reveal">
+        <div class="label" style="justify-content:center;margin-bottom:32px">Our Mission</div>
+        <p class="vision-quote">
+          "Our mission is to create <span class="highlight">intelligent systems</span> that make technology more useful, reliable, and accessible for everyday life."
+        </p>
+        <div class="vision-author">— Saifur Rahman, Founder · Saivion Technologies</div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- CTA -->
-  <div class="cta-block reveal">
-    <div class="tag" style="margin-bottom:24px">Get In Touch</div>
-    <h2>Build the future with <span class="cyan">Saivion.</span></h2>
-    <p>Contact us or follow our progress. We'd love to hear from you.</p>
-    <div class="cta-btns">
-      <button class="btn btn-primary" onclick="navigate('contact')">Contact Us <span class="arrow">→</span></button>
-      <button class="btn btn-outline" onclick="navigate('products')">View Products</button>
+  <!-- CTA STRIP -->
+  <div class="cta-strip reveal">
+    <div>
+      <div class="cta-strip-title">BUILD THE FUTURE<br>WITH SAIVION.</div>
+      <div class="cta-strip-sub">Contact us or follow our progress.</div>
     </div>
+    <button class="btn-dark" onclick="navigate('contact')">Start a conversation →</button>
   </div>
 
 </div>
 
-<!-- ═══════════════════════════════════════════════════════ -->
-<!--  ABOUT PAGE                                             -->
-<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════ -->
 <div id="page-about" class="page">
 
-  <div class="page-header">
+  <div class="page-head">
     <div class="container">
       <div class="breadcrumb">Saivion <span>/ About</span></div>
-      <div class="tag">About Us</div>
-      <h1 class="section-title">Building the <span class="cyan">Intelligent Future</span></h1>
-      <p class="lead">A technology company born from a simple idea: that AI and embedded systems can genuinely improve everyday human life.</p>
+      <div class="label">About Us</div>
+      <h1 class="page-h1">Building the<br><span style="font-family:var(--font-serif);font-style:italic;color:var(--indigo2);font-weight:400">Intelligent</span> Future</h1>
+      <p class="page-lead">A technology company born from a simple idea: AI and embedded systems can genuinely improve everyday human life.</p>
     </div>
   </div>
 
   <section class="section">
     <div class="container">
 
-      <!-- Company Overview -->
-      <div class="section-header reveal" style="max-width:700px">
-        <div class="tag">Company Overview</div>
-        <h2 class="section-title">Who We <span class="cyan">Are</span></h2>
-        <p style="color:var(--gray);line-height:1.8;font-size:1.05rem;font-weight:300;">
-          Saivion is a technology company focused on artificial intelligence and embedded systems. Our goal is to develop intelligent solutions that solve real-world problems — starting with the people who need technology most.
-        </p>
-        <p style="color:var(--gray);line-height:1.8;font-size:1.05rem;font-weight:300;margin-top:20px;">
-          Founded in Finland, we combine rigorous engineering with a deep commitment to human-centered design. We believe the best technology disappears into daily life — not demanding attention, but quietly making everything better.
-        </p>
+      <!-- Overview -->
+      <div class="reveal" style="max-width:800px;margin-bottom:80px">
+        <div class="label">Company Overview</div>
+        <p style="font-size:1.15rem;line-height:1.9;color:rgba(250,247,240,0.55);font-weight:300;margin-bottom:20px">Saivion is a technology company focused on artificial intelligence and embedded systems. Our goal is to develop intelligent solutions that solve real-world problems — starting with the people who need technology most.</p>
+        <p style="font-size:1.15rem;line-height:1.9;color:rgba(250,247,240,0.55);font-weight:300">Founded in Kokkola, Finland, we combine rigorous engineering with a deep commitment to human-centered design.</p>
       </div>
 
       <!-- Founder -->
-      <div class="founder-card reveal">
-        <div class="founder-avatar">👨‍💻</div>
-        <div>
-          <div class="mono-label" style="margin-bottom:8px">Founder & CEO</div>
-          <h3 class="founder-name">Saifur Rahman</h3>
-          <div class="founder-role">Founder · AI & Embedded Systems Engineer</div>
-          <p class="founder-bio">Saifur is an IT student with a deep passion for artificial intelligence, embedded systems, and building technology that genuinely improves people's lives. Growing up with a fascination for how machines can understand and assist humans, he founded Saivion to turn that vision into reality — one intelligent system at a time.</p>
-          <p class="founder-bio" style="margin-top:12px">Based in Kokkola, Finland, Saifur combines academic study with hands-on product development, driven by the belief that the most meaningful technology solves problems for real people.</p>
+      <div class="reveal">
+        <div class="label">Founder</div>
+        <div class="about-hero-inner">
+          <div class="founder-visual">
+            <div class="founder-frame">
+              <div class="founder-avatar-big">👨‍💻</div>
+              <div class="founder-name-frame">SAIFUR RAHMAN</div>
+              <div class="founder-role-frame">Founder & CEO</div>
+            </div>
+            <div class="founder-corner-badge">IT<br>Student</div>
+          </div>
+          <div>
+            <h2 style="font-size:2.8rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:16px">
+              Saifur <span style="font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--indigo2)">Rahman</span>
+            </h2>
+            <div class="label" style="margin-bottom:24px">Founder · AI & Embedded Systems Engineer · Kokkola, Finland</div>
+            <p style="font-size:1rem;line-height:1.9;color:rgba(250,247,240,0.5);font-weight:300;margin-bottom:20px">
+              Saifur is an IT student with a deep passion for artificial intelligence, embedded systems, and building technology that genuinely improves people's lives. Growing up fascinated by how machines can understand and assist humans, he founded Saivion to turn that vision into reality — one intelligent system at a time.
+            </p>
+            <p style="font-size:1rem;line-height:1.9;color:rgba(250,247,240,0.5);font-weight:300;margin-bottom:36px">
+              Based in Kokkola, Finland, Saifur combines academic study with hands-on product development, driven by the belief that the most meaningful technology solves problems for real people in their everyday lives.
+            </p>
+            <div style="display:flex;gap:16px;flex-wrap:wrap">
+              <button class="btn btn-lime" onclick="navigate('contact')">Get in touch</button>
+              <button class="btn btn-ghost" onclick="navigate('products')">See products</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Mission & Vision -->
-      <div class="grid-2 reveal" style="margin-top:64px">
-        <div class="card">
-          <div class="tag">Mission</div>
-          <h3 style="font-family:var(--font-head);font-size:1.4rem;margin-bottom:16px">What We're <span class="cyan">Building Toward</span></h3>
-          <p style="color:var(--gray);line-height:1.8;font-weight:300;">To develop intelligent systems that improve safety, health, and efficiency in everyday life — making advanced technology accessible, reliable, and genuinely useful for everyone.</p>
+      <!-- Mission / Vision -->
+      <div class="mission-vision-grid reveal">
+        <div class="mv-card mission">
+          <div class="mv-card-label">Our Mission</div>
+          <h3 style="font-size:1.4rem;font-weight:900;margin-bottom:14px;color:white">What We're Building Toward</h3>
+          <p class="mv-card-text">To develop intelligent systems that improve safety, health, and efficiency in everyday life — making advanced technology accessible, reliable, and genuinely useful for everyone.</p>
+          <div class="mv-bg-letter">M</div>
         </div>
-        <div class="card">
-          <div class="tag">Vision</div>
-          <h3 style="font-family:var(--font-head);font-size:1.4rem;margin-bottom:16px">Where We're <span class="cyan">Going</span></h3>
-          <p style="color:var(--gray);line-height:1.8;font-weight:300;">To build innovative AI-powered products that help people live smarter and safer — becoming a trusted name in intelligent technology across healthcare, home, and beyond.</p>
+        <div class="mv-card vision">
+          <div class="mv-card-label">Our Vision</div>
+          <h3 style="font-size:1.4rem;font-weight:900;margin-bottom:14px;">Where We're Going</h3>
+          <p class="mv-card-text">To build innovative AI-powered products that help people live smarter and safer — becoming a trusted name in intelligent technology across healthcare, home, and beyond.</p>
+          <div class="mv-bg-letter">V</div>
         </div>
       </div>
 
       <!-- Values -->
-      <div class="reveal" style="margin-top:64px">
-        <div class="section-header">
-          <div class="tag">Our Values</div>
-          <h2 class="section-title">What Guides <span class="cyan">Us</span></h2>
-        </div>
-        <div class="values-grid">
-          <div class="value-card">
-            <div class="value-icon">🎯</div>
-            <div class="value-title">Purpose-Driven</div>
-            <p class="value-desc">Every product decision starts with the question: does this help a real person in a meaningful way?</p>
+      <div class="values-section reveal">
+        <div class="label">Our Values</div>
+        <h2 style="font-size:2.5rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:0">What Guides <span style="color:var(--lime)">Us</span></h2>
+        <div class="values-row">
+          <div class="value-item">
+            <div class="value-em">🎯</div>
+            <div class="value-name">Purpose-Driven</div>
+            <div class="value-text">Every product decision starts with: does this help a real person in a meaningful way?</div>
           </div>
-          <div class="value-card">
-            <div class="value-icon">🔬</div>
-            <div class="value-title">Research-First</div>
-            <p class="value-desc">We invest in understanding problems deeply before we build solutions — rigorous thinking leads to better outcomes.</p>
+          <div class="value-item">
+            <div class="value-em">🔬</div>
+            <div class="value-name">Research-First</div>
+            <div class="value-text">We invest in understanding problems deeply before we build — rigorous thinking leads to better outcomes.</div>
           </div>
-          <div class="value-card">
-            <div class="value-icon">🤝</div>
-            <div class="value-title">Human-Centered</div>
-            <p class="value-desc">Technology serves people — never the other way around. Empathy is as important as engineering in everything we build.</p>
+          <div class="value-item">
+            <div class="value-em">🤝</div>
+            <div class="value-name">Human-Centered</div>
+            <div class="value-text">Technology serves people — never the other way. Empathy is as important as engineering.</div>
           </div>
-          <div class="value-card">
-            <div class="value-icon">🔒</div>
-            <div class="value-title">Trustworthy</div>
-            <p class="value-desc">We build systems that are reliable when it matters most — especially in healthcare and safety applications.</p>
+          <div class="value-item">
+            <div class="value-em">🔒</div>
+            <div class="value-name">Trustworthy</div>
+            <div class="value-text">We build systems that are reliable when it matters most — especially in safety-critical applications.</div>
           </div>
         </div>
       </div>
@@ -1303,125 +2157,119 @@
 
 </div>
 
-<!-- ═══════════════════════════════════════════════════════ -->
-<!--  PRODUCTS PAGE                                          -->
-<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     PRODUCTS PAGE
+══════════════════════════════════════ -->
 <div id="page-products" class="page">
 
-  <div class="page-header">
+  <div class="page-head">
     <div class="container">
       <div class="breadcrumb">Saivion <span>/ Products</span></div>
-      <div class="tag">Our Products</div>
-      <h1 class="section-title">Intelligent Systems<br>for <span class="cyan">Real Life</span></h1>
-      <p class="lead">From AI-assisted elderly care to smart home monitoring — products built with purpose and precision.</p>
+      <div class="label">Products</div>
+      <h1 class="page-h1">Intelligent Systems<br>for <span style="color:var(--lime)">Real Life</span></h1>
+      <p class="page-lead">Purpose-built products that put AI and embedded intelligence where it creates the most meaningful human impact.</p>
     </div>
   </div>
 
   <section class="section">
     <div class="container">
 
-      <!-- Saivion Care - Main Product -->
-      <div class="reveal" style="margin-bottom:60px">
-        <div class="product-card">
-          <div class="product-card-header">
-            <div>
-              <p class="mono-label" style="margin-bottom:8px">Flagship Product</p>
-              <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:800">Saivion <span style="color:var(--cyan)">Care</span></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:16px">
-              <span class="product-emoji">🏥</span>
-              <span class="product-status status-active">Active Development</span>
+      <!-- Main Product -->
+      <div class="product-main-card reveal">
+        <div class="product-main-header">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--gray);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">Flagship Product</div>
+            <div class="product-main-name">SAIVION <span>CARE</span></div>
+          </div>
+          <span class="status-pill pill-active">
+            <span style="width:6px;height:6px;background:var(--lime);border-radius:50%"></span>
+            Active Development
+          </span>
+        </div>
+        <div class="product-main-body">
+          <div class="product-main-info">
+            <p class="product-desc-text">An AI-assisted monitoring system designed to help elderly people live safely and independently at home, while giving families real-time peace of mind. Combining smart sensors, machine learning, and compassionate design — Saivion Care is the heart of our mission.</p>
+            <div class="features-checklist">
+              <div class="feat-check-row"><div class="fc-icon">✓</div><span>Intelligent medication reminders with adaptive scheduling and voice alerts</span></div>
+              <div class="feat-check-row"><div class="fc-icon">✓</div><span>Fall detection and emergency alert system with instant family notification</span></div>
+              <div class="feat-check-row"><div class="fc-icon">✓</div><span>Continuous health & activity monitoring with AI pattern recognition</span></div>
+              <div class="feat-check-row"><div class="fc-icon">✓</div><span>Real-time family mobile notifications and status dashboard</span></div>
+              <div class="feat-check-row"><div class="fc-icon">✓</div><span>Anomaly detection — learns normal patterns and flags unusual behavior</span></div>
+              <div class="feat-check-row"><div class="fc-icon">✓</div><span>24/7 passive monitoring with minimal intrusiveness</span></div>
             </div>
           </div>
-          <div class="product-card-body">
-            <p class="product-card-desc" style="margin-bottom:32px;max-width:700px;font-size:1rem">An AI-assisted monitoring system designed to help elderly people live safely and independently at home, while giving families real-time peace of mind. Combining smart sensors, machine learning, and compassionate design — Saivion Care is the heart of our mission.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
-              <div>
-                <p class="mono-label" style="margin-bottom:16px">Core Features</p>
-                <ul class="product-features">
-                  <li><span class="feat-dot"></span>Intelligent medication reminders with scheduling</li>
-                  <li><span class="feat-dot"></span>Fall detection and emergency alerts</li>
-                  <li><span class="feat-dot"></span>Continuous health & activity monitoring</li>
-                  <li><span class="feat-dot"></span>Real-time family notifications</li>
-                  <li><span class="feat-dot"></span>AI pattern recognition for anomaly detection</li>
-                  <li><span class="feat-dot"></span>24/7 passive monitoring system</li>
-                </ul>
-              </div>
-              <div>
-                <p class="mono-label" style="margin-bottom:16px">Technology Stack</p>
-                <div style="display:flex;flex-wrap:wrap;gap:8px">
-                  <span class="tech-tag">Machine Learning</span>
-                  <span class="tech-tag">Sensor Fusion</span>
-                  <span class="tech-tag">IoT</span>
-                  <span class="tech-tag">Edge AI</span>
-                  <span class="tech-tag">Cloud Sync</span>
-                  <span class="tech-tag">Real-time Alerts</span>
-                  <span class="tech-tag">Mobile App</span>
-                </div>
-                <div style="margin-top:32px;padding:24px;background:var(--bg3);border:1px solid var(--border);border-radius:8px">
-                  <p class="mono-label" style="margin-bottom:8px">Target Users</p>
-                  <p style="color:var(--gray);font-size:0.9rem;line-height:1.6">Elderly individuals living alone or with limited supervision, and their families seeking peace of mind and proactive care support.</p>
-                </div>
-              </div>
+          <div class="product-main-sidebar">
+            <div class="sidebar-label">Technology Stack</div>
+            <div class="sidebar-tags">
+              <span class="sidebar-tag">Machine Learning</span>
+              <span class="sidebar-tag">Sensor Fusion</span>
+              <span class="sidebar-tag">IoT</span>
+              <span class="sidebar-tag">Edge AI</span>
+              <span class="sidebar-tag">Cloud Sync</span>
+              <span class="sidebar-tag">Mobile App</span>
+            </div>
+            <div class="sidebar-label">Target Users</div>
+            <div class="target-box">Elderly individuals living independently or with limited supervision, and families seeking proactive care support and real-time peace of mind.</div>
+            <div style="margin-top:28px">
+              <button class="btn btn-lime" style="width:100%;justify-content:center">Request Early Access</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Coming Soon Products -->
-      <div class="section-header reveal">
-        <div class="tag">Coming Soon</div>
-        <h2 class="section-title">The <span class="cyan">Roadmap</span></h2>
-        <p class="lead">The Saivion product family is growing. Here's what we're building next.</p>
+      <!-- Coming Soon -->
+      <div style="margin-bottom:48px" class="reveal">
+        <div class="label">Roadmap</div>
+        <h2 style="font-size:2.5rem;font-weight:900;letter-spacing:-0.02em">The Saivion <span style="font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--indigo2)">Family</span></h2>
       </div>
 
-      <div class="grid-3 reveal">
-        <div class="product-card">
-          <div class="product-card-header">
-            <div class="product-emoji">🏠</div>
-            <span class="product-status status-soon">Coming Soon</span>
+      <div class="coming-grid reveal">
+        <div class="coming-card">
+          <div class="coming-card-top">
+            <div class="coming-emoji">🏠</div>
+            <span class="status-pill pill-soon">Coming Soon</span>
           </div>
-          <div class="product-card-body">
-            <div class="product-card-name">Saivion <span>Home</span></div>
-            <p class="product-card-desc">Smart home monitoring system that keeps your environment safe, efficient, and intelligently responsive.</p>
-            <ul class="product-features">
-              <li><span class="feat-dot"></span>Environmental monitoring</li>
-              <li><span class="feat-dot"></span>Smart automation</li>
-              <li><span class="feat-dot"></span>Energy optimization</li>
-              <li><span class="feat-dot"></span>Security integration</li>
-            </ul>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-card-header">
-            <div class="product-emoji">📡</div>
-            <span class="product-status status-soon">Coming Soon</span>
-          </div>
-          <div class="product-card-body">
-            <div class="product-card-name">Saivion <span>Sense</span></div>
-            <p class="product-card-desc">Sensor-based embedded AI systems for industrial and commercial applications requiring intelligent environmental awareness.</p>
-            <ul class="product-features">
-              <li><span class="feat-dot"></span>Multi-sensor fusion</li>
-              <li><span class="feat-dot"></span>Edge AI processing</li>
-              <li><span class="feat-dot"></span>Low-power design</li>
-              <li><span class="feat-dot"></span>Industrial-grade reliability</li>
-            </ul>
+          <div class="coming-card-body">
+            <div class="coming-name">Saivion <span>Home</span></div>
+            <p class="coming-desc">Smart home monitoring system that keeps your environment safe, efficient, and intelligently responsive to your lifestyle.</p>
+            <div class="coming-feats">
+              <div class="coming-feat"><span class="cf-dot"></span>Environmental monitoring</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Smart automation</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Energy optimization</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Security integration</div>
+            </div>
           </div>
         </div>
-        <div class="product-card">
-          <div class="product-card-header">
-            <div class="product-emoji">🤖</div>
-            <span class="product-status status-soon">Coming Soon</span>
+        <div class="coming-card">
+          <div class="coming-card-top">
+            <div class="coming-emoji">📡</div>
+            <span class="status-pill pill-soon">Coming Soon</span>
           </div>
-          <div class="product-card-body">
-            <div class="product-card-name">Saivion <span>AI</span></div>
-            <p class="product-card-desc">Machine learning tools and services — making AI capabilities accessible to businesses and developers who need intelligent solutions.</p>
-            <ul class="product-features">
-              <li><span class="feat-dot"></span>Custom ML models</li>
-              <li><span class="feat-dot"></span>Data analytics platform</li>
-              <li><span class="feat-dot"></span>API services</li>
-              <li><span class="feat-dot"></span>Developer tools</li>
-            </ul>
+          <div class="coming-card-body">
+            <div class="coming-name">Saivion <span>Sense</span></div>
+            <p class="coming-desc">Sensor-based embedded AI systems for industrial and commercial applications requiring intelligent environmental awareness.</p>
+            <div class="coming-feats">
+              <div class="coming-feat"><span class="cf-dot"></span>Multi-sensor fusion</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Edge AI processing</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Low-power design</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Industrial reliability</div>
+            </div>
+          </div>
+        </div>
+        <div class="coming-card">
+          <div class="coming-card-top">
+            <div class="coming-emoji">🤖</div>
+            <span class="status-pill pill-soon">Coming Soon</span>
+          </div>
+          <div class="coming-card-body">
+            <div class="coming-name">Saivion <span>AI</span></div>
+            <p class="coming-desc">Machine learning tools and services — making AI capabilities accessible to developers and businesses who need intelligent solutions.</p>
+            <div class="coming-feats">
+              <div class="coming-feat"><span class="cf-dot"></span>Custom ML models</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Data analytics platform</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Developer API</div>
+              <div class="coming-feat"><span class="cf-dot"></span>Analytics dashboard</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1431,100 +2279,89 @@
 
 </div>
 
-<!-- ═══════════════════════════════════════════════════════ -->
-<!--  TECHNOLOGY PAGE                                        -->
-<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     TECHNOLOGY PAGE
+══════════════════════════════════════ -->
 <div id="page-technology" class="page">
 
-  <div class="page-header">
+  <div class="page-head">
     <div class="container">
       <div class="breadcrumb">Saivion <span>/ Technology</span></div>
-      <div class="tag">Our Technology</div>
-      <h1 class="section-title">The Stack Behind<br><span class="cyan">Saivion</span></h1>
-      <p class="lead">Five foundational technology areas that power every product we build — chosen for reliability, scalability, and real-world performance.</p>
+      <div class="label">Technology</div>
+      <h1 class="page-h1">The Stack Behind<br><span style="color:var(--lime)">Saivion</span></h1>
+      <p class="page-lead">Five foundational technology areas — chosen for reliability, scalability, and real-world performance.</p>
     </div>
   </div>
 
   <section class="section">
     <div class="container">
 
-      <div class="reveal" style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
-
-        <div class="tech-item">
-          <div class="tech-icon-box">🧠</div>
+      <div class="tech-accordion reveal">
+        <div class="tech-row open" onclick="toggleTech(this)">
+          <div class="tech-icon-wrap">🧠</div>
           <div>
-            <div class="tech-name">Artificial Intelligence</div>
-            <p class="tech-desc">At the core of every Saivion product is a machine learning system trained to understand human patterns, detect anomalies, and act intelligently. We use deep learning models optimized for real-world data — noisy, incomplete, and complex. Our AI systems are designed to improve over time, learning from new data to become more accurate and useful.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">Deep Learning</span>
-              <span class="tech-tag">Neural Networks</span>
-              <span class="tech-tag">Anomaly Detection</span>
-              <span class="tech-tag">Pattern Recognition</span>
-              <span class="tech-tag">Predictive Models</span>
+            <div class="tech-row-title">Artificial Intelligence</div>
+            <div class="tech-row-short">Core of every Saivion product — trained models for real-world data</div>
+            <div class="tech-row-detail">At the core of every Saivion product is a machine learning system trained to understand human patterns, detect anomalies, and act intelligently. We use deep learning models optimized for real-world data — noisy, incomplete, and complex. Our AI systems improve over time, learning from new data to become more accurate and more useful.
+              <div class="tech-pills" style="margin-top:16px">
+                <span class="tech-pill active">Deep Learning</span><span class="tech-pill active">Neural Networks</span><span class="tech-pill">Anomaly Detection</span><span class="tech-pill">Pattern Recognition</span><span class="tech-pill">Predictive Models</span>
+              </div>
             </div>
           </div>
+          <div class="tech-toggle">+</div>
         </div>
-
-        <div class="tech-item">
-          <div class="tech-icon-box">⚡</div>
+        <div class="tech-row" onclick="toggleTech(this)">
+          <div class="tech-icon-wrap">⚡</div>
           <div>
-            <div class="tech-name">Embedded Systems</div>
-            <p class="tech-desc">Our hardware expertise spans microcontroller programming, real-time operating systems, and low-power design. We engineer embedded systems that can run AI inference at the edge — without relying on constant cloud connectivity. This makes our products faster, more private, and resilient in critical situations.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">RTOS</span>
-              <span class="tech-tag">Microcontrollers</span>
-              <span class="tech-tag">Edge Computing</span>
-              <span class="tech-tag">Firmware Dev</span>
-              <span class="tech-tag">Low-Power Design</span>
+            <div class="tech-row-title">Embedded Systems</div>
+            <div class="tech-row-short">AI inference at the edge — without relying on constant cloud connectivity</div>
+            <div class="tech-row-detail">Our hardware expertise spans microcontroller programming, real-time operating systems, and low-power design. We engineer embedded systems that can run AI inference at the edge — making our products faster, more private, and resilient in critical situations where connectivity cannot be guaranteed.
+              <div class="tech-pills" style="margin-top:16px">
+                <span class="tech-pill active">RTOS</span><span class="tech-pill active">Microcontrollers</span><span class="tech-pill">Edge Computing</span><span class="tech-pill">Firmware Dev</span><span class="tech-pill">Low-Power Design</span>
+              </div>
             </div>
           </div>
+          <div class="tech-toggle">+</div>
         </div>
-
-        <div class="tech-item">
-          <div class="tech-icon-box">📡</div>
+        <div class="tech-row" onclick="toggleTech(this)">
+          <div class="tech-icon-wrap">📡</div>
           <div>
-            <div class="tech-name">IoT Devices</div>
-            <p class="tech-desc">The Internet of Things is the nervous system of our products. We design and integrate sensor networks that collect rich environmental and physiological data, stream it securely, and enable real-time responses. Our IoT architecture prioritizes security, reliability, and seamless connectivity across networks.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">Sensor Networks</span>
-              <span class="tech-tag">MQTT</span>
-              <span class="tech-tag">BLE</span>
-              <span class="tech-tag">WiFi</span>
-              <span class="tech-tag">Secure Protocols</span>
+            <div class="tech-row-title">IoT Devices</div>
+            <div class="tech-row-short">Sensor networks that collect, stream, and respond in real-time</div>
+            <div class="tech-row-detail">The Internet of Things is the nervous system of our products. We design and integrate sensor networks that collect rich environmental and physiological data, stream it securely, and enable real-time responses. Our IoT architecture prioritizes security, reliability, and seamless connectivity across networks.
+              <div class="tech-pills" style="margin-top:16px">
+                <span class="tech-pill active">Sensor Networks</span><span class="tech-pill active">MQTT</span><span class="tech-pill">BLE</span><span class="tech-pill">WiFi 6</span><span class="tech-pill">Secure Protocols</span>
+              </div>
             </div>
           </div>
+          <div class="tech-toggle">+</div>
         </div>
-
-        <div class="tech-item">
-          <div class="tech-icon-box">📊</div>
+        <div class="tech-row" onclick="toggleTech(this)">
+          <div class="tech-icon-wrap">📊</div>
           <div>
-            <div class="tech-name">Machine Learning</div>
-            <p class="tech-desc">We apply supervised, unsupervised, and reinforcement learning techniques tailored to each problem domain. For healthcare monitoring, we use time-series analysis and classification models. We emphasize interpretability — our systems can explain why they made a decision, which is critical in safety-sensitive applications.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">Time-Series Analysis</span>
-              <span class="tech-tag">Classification</span>
-              <span class="tech-tag">Clustering</span>
-              <span class="tech-tag">Model Optimization</span>
-              <span class="tech-tag">Transfer Learning</span>
+            <div class="tech-row-title">Machine Learning</div>
+            <div class="tech-row-short">Supervised, unsupervised, and time-series models for safety-critical applications</div>
+            <div class="tech-row-detail">We apply supervised, unsupervised, and reinforcement learning tailored to each problem domain. For healthcare monitoring, we use time-series analysis and classification models. We emphasize interpretability — our systems can explain why they made a decision, critical in safety-sensitive applications.
+              <div class="tech-pills" style="margin-top:16px">
+                <span class="tech-pill active">Time-Series Analysis</span><span class="tech-pill active">Classification</span><span class="tech-pill">Clustering</span><span class="tech-pill">Model Optimization</span><span class="tech-pill">Transfer Learning</span>
+              </div>
             </div>
           </div>
+          <div class="tech-toggle">+</div>
         </div>
-
-        <div class="tech-item" style="border-bottom:none">
-          <div class="tech-icon-box">📈</div>
+        <div class="tech-row" onclick="toggleTech(this)">
+          <div class="tech-icon-wrap">📈</div>
           <div>
-            <div class="tech-name">Data Analytics</div>
-            <p class="tech-desc">Raw sensor data becomes meaningful insight through our analytics pipeline. We process, clean, and visualize data in real-time — surfacing patterns that humans would miss and translating complex signals into simple, actionable information for users and caregivers.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">Real-time Processing</span>
-              <span class="tech-tag">Data Pipeline</span>
-              <span class="tech-tag">Visualization</span>
-              <span class="tech-tag">Statistical Analysis</span>
-              <span class="tech-tag">Dashboard Design</span>
+            <div class="tech-row-title">Data Analytics</div>
+            <div class="tech-row-short">Raw sensor data transformed into actionable human insight</div>
+            <div class="tech-row-detail">Raw sensor data becomes meaningful insight through our analytics pipeline. We process, clean, and visualize data in real-time — surfacing patterns humans would miss and translating complex signals into simple, actionable information for users and caregivers.
+              <div class="tech-pills" style="margin-top:16px">
+                <span class="tech-pill active">Real-time Processing</span><span class="tech-pill active">Data Pipeline</span><span class="tech-pill">Visualization</span><span class="tech-pill">Statistical Analysis</span>
+              </div>
             </div>
           </div>
+          <div class="tech-toggle">+</div>
         </div>
-
       </div>
 
     </div>
@@ -1532,85 +2369,83 @@
 
 </div>
 
-<!-- ═══════════════════════════════════════════════════════ -->
-<!--  RESEARCH PAGE                                          -->
-<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     RESEARCH PAGE
+══════════════════════════════════════ -->
 <div id="page-research" class="page">
 
-  <div class="page-header">
+  <div class="page-head">
     <div class="container">
       <div class="breadcrumb">Saivion <span>/ Research</span></div>
-      <div class="tag">Research & Innovation</div>
-      <h1 class="section-title">Pushing the<br><span class="cyan">Boundaries</span></h1>
-      <p class="lead">Saivion is more than a product company — we're a research-driven organization committed to advancing intelligent systems for human benefit.</p>
+      <div class="label">Research & Innovation</div>
+      <h1 class="page-h1">Pushing the<br><span style="color:var(--lime)">Boundaries</span></h1>
+      <p class="page-lead">Saivion is a research-driven organization committed to advancing intelligent systems for genuine human benefit.</p>
     </div>
   </div>
 
   <section class="section">
     <div class="container">
 
-      <div class="section-header reveal">
-        <div class="tag">Focus Areas</div>
-        <h2 class="section-title">Active Research <span class="cyan">Domains</span></h2>
-      </div>
-
-      <div class="grid-2 reveal">
-        <div class="research-card">
-          <div class="research-card-top"></div>
-          <div class="research-card-body">
-            <div class="research-num">Research — 01</div>
-            <div class="research-title">AI-Based Monitoring Systems</div>
-            <p class="research-desc">Developing next-generation monitoring architectures that use machine learning to distinguish normal patterns from potentially dangerous anomalies — with high accuracy and minimal false alarms. Focus on continuous learning and adaptation to individual users.</p>
-          </div>
+      <div class="research-header-grid reveal">
+        <div>
+          <div class="label">Focus Areas</div>
+          <h2 style="font-size:2.5rem;font-weight:900;letter-spacing:-0.02em">Active Research<br><span style="font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--indigo2)">Domains</span></h2>
         </div>
-        <div class="research-card">
-          <div class="research-card-top" style="background:linear-gradient(90deg,#00e5a0,transparent)"></div>
-          <div class="research-card-body">
-            <div class="research-num">Research — 02</div>
-            <div class="research-title">Sensor Data Analysis</div>
-            <p class="research-desc">Investigating advanced signal processing and fusion techniques for multi-modal sensor data. How do you extract maximum insight from noisy, real-world sensor streams? Our research addresses calibration, drift correction, and intelligent feature extraction.</p>
-          </div>
-        </div>
-        <div class="research-card">
-          <div class="research-card-top" style="background:linear-gradient(90deg,#a855f7,transparent)"></div>
-          <div class="research-card-body">
-            <div class="research-num">Research — 03</div>
-            <div class="research-title">Intelligent Automation</div>
-            <p class="research-desc">Exploring the design of autonomous systems that can make safe, reliable decisions in real-world environments. Focus on rule-based and learned policies, safety constraints, and human-in-the-loop oversight for high-stakes applications.</p>
-          </div>
-        </div>
-        <div class="research-card">
-          <div class="research-card-top" style="background:linear-gradient(90deg,#ff4060,transparent)"></div>
-          <div class="research-card-body">
-            <div class="research-num">Research — 04</div>
-            <div class="research-title">Smart Healthcare Technology</div>
-            <p class="research-desc">Applying AI and embedded systems to healthcare challenges — from remote patient monitoring to predictive health alerts. We study the intersection of clinical needs, regulatory requirements, and technological possibility.</p>
-          </div>
+        <div>
+          <p style="font-size:0.95rem;color:rgba(250,247,240,0.45);line-height:1.8;font-weight:300">We believe the best research is applied research — knowledge that doesn't just advance theory, but translates into systems that genuinely help people. Our four focus areas represent the problems we believe technology can most meaningfully address.</p>
         </div>
       </div>
 
-      <!-- Research Philosophy -->
-      <div class="vision-block reveal" style="margin-top:64px">
-        <div class="tag" style="margin-bottom:24px">Our Approach</div>
-        <p class="vision-quote">"We believe the best research is <span class="accent">applied research</span> — knowledge that doesn't just advance theory, but translates into systems that <span class="accent">genuinely help people.</span>"</p>
+      <div class="research-cards reveal">
+        <div class="r-card">
+          <div class="r-card-accent"></div>
+          <div class="r-card-tag">Research — 01</div>
+          <div class="r-card-title">AI-Based Monitoring Systems</div>
+          <p class="r-card-desc">Developing next-generation monitoring architectures that use machine learning to distinguish normal patterns from dangerous anomalies — with high accuracy and minimal false alarms. Focus on continuous learning and adaptation to individual users over time.</p>
+          <div class="r-card-num">01</div>
+        </div>
+        <div class="r-card">
+          <div class="r-card-accent"></div>
+          <div class="r-card-tag">Research — 02</div>
+          <div class="r-card-title">Sensor Data Analysis</div>
+          <p class="r-card-desc">Investigating advanced signal processing and fusion techniques for multi-modal sensor data. How do you extract maximum insight from noisy, real-world sensor streams? Our research addresses calibration, drift correction, and intelligent feature extraction.</p>
+          <div class="r-card-num">02</div>
+        </div>
+        <div class="r-card">
+          <div class="r-card-accent"></div>
+          <div class="r-card-tag">Research — 03</div>
+          <div class="r-card-title">Intelligent Automation</div>
+          <p class="r-card-desc">Exploring the design of autonomous systems that make safe, reliable decisions in real-world environments. Focus on rule-based and learned policies, safety constraints, and human-in-the-loop oversight for high-stakes applications.</p>
+          <div class="r-card-num">03</div>
+        </div>
+        <div class="r-card">
+          <div class="r-card-accent"></div>
+          <div class="r-card-tag">Research — 04</div>
+          <div class="r-card-title">Smart Healthcare Technology</div>
+          <p class="r-card-desc">Applying AI and embedded systems to healthcare challenges — from remote patient monitoring to predictive health alerts. We study the intersection of clinical needs, regulatory requirements, and technological possibility.</p>
+          <div class="r-card-num">04</div>
+        </div>
       </div>
 
-      <!-- Principles -->
-      <div class="grid-3 reveal" style="margin-top:64px">
-        <div class="card">
-          <div style="font-size:2rem;margin-bottom:16px">🔭</div>
-          <div style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:10px">Open Exploration</div>
-          <p style="color:var(--gray);font-size:0.88rem;line-height:1.6">We ask uncomfortable questions and follow evidence wherever it leads — even when it challenges our assumptions.</p>
-        </div>
-        <div class="card">
-          <div style="font-size:2rem;margin-bottom:16px">🧪</div>
-          <div style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:10px">Rigorous Testing</div>
-          <p style="color:var(--gray);font-size:0.88rem;line-height:1.6">Every hypothesis is tested against real-world data. We don't ship until we're confident a system works as intended.</p>
-        </div>
-        <div class="card">
-          <div style="font-size:2rem;margin-bottom:16px">🌍</div>
-          <div style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:10px">Real-World Impact</div>
-          <p style="color:var(--gray);font-size:0.88rem;line-height:1.6">Research that stays in journals has limited value. We measure success by the difference our work makes in people's lives.</p>
+      <div class="research-principles reveal" style="margin-top:80px">
+        <div class="label">Our Approach</div>
+        <h2 style="font-size:2.5rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:0">Research <span style="color:var(--lime)">Philosophy</span></h2>
+        <div class="principles-row">
+          <div class="principle-card">
+            <div class="principle-icon">🔭</div>
+            <div class="principle-name">Open Exploration</div>
+            <p class="principle-text">We ask uncomfortable questions and follow evidence wherever it leads — even when it challenges our existing assumptions or product roadmap.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon">🧪</div>
+            <div class="principle-name">Rigorous Testing</div>
+            <p class="principle-text">Every hypothesis is tested against real-world data. We don't ship until we're confident a system works as intended in the conditions it will face.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon">🌍</div>
+            <div class="principle-name">Real-World Impact</div>
+            <p class="principle-text">Research that stays in journals has limited value. We measure success by the difference our work makes in people's actual everyday lives.</p>
+          </div>
         </div>
       </div>
 
@@ -1619,103 +2454,92 @@
 
 </div>
 
-<!-- ═══════════════════════════════════════════════════════ -->
-<!--  BLOG PAGE                                              -->
-<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     BLOG PAGE
+══════════════════════════════════════ -->
 <div id="page-blog" class="page">
 
-  <div class="page-header">
+  <div class="page-head">
     <div class="container">
       <div class="breadcrumb">Saivion <span>/ Blog</span></div>
-      <div class="tag">Insights & Articles</div>
-      <h1 class="section-title">Ideas, Research<br>& <span class="cyan">Perspectives</span></h1>
-      <p class="lead">Thoughts on AI, embedded systems, healthcare technology, and building products that matter.</p>
+      <div class="label">Insights & Articles</div>
+      <h1 class="page-h1">Ideas, Research<br>& <span style="font-family:var(--font-serif);font-style:italic;color:var(--indigo2);font-weight:400">Perspectives</span></h1>
+      <p class="page-lead">Thoughts on AI, embedded systems, healthcare technology, and building products that matter.</p>
     </div>
   </div>
 
   <section class="section">
     <div class="container">
 
-      <div class="grid-3 reveal">
-
-        <div class="blog-card">
-          <div class="blog-img">🏥</div>
-          <div class="blog-body">
-            <div class="blog-cat">AI · Healthcare</div>
-            <div class="blog-title">The Future of AI in Healthcare: Moving from Diagnosis to Prevention</div>
-            <p class="blog-excerpt">How artificial intelligence is shifting healthcare from reactive treatment to proactive prevention — and what that means for elderly care and remote monitoring systems.</p>
-            <div class="blog-footer">
-              <span class="blog-date">March 2024</span>
-              <span class="blog-read">5 min read →</span>
+      <div class="blog-featured reveal">
+        <div class="blog-big-card">
+          <div class="blog-big-img">🏥</div>
+          <div class="blog-big-body">
+            <div class="blog-cat-tag">◆ AI · Healthcare</div>
+            <div class="blog-card-title">The Future of AI in Healthcare: Moving from Diagnosis to Prevention</div>
+            <p class="blog-card-excerpt">How artificial intelligence is shifting healthcare from reactive treatment to proactive prevention — and what that means for elderly care, remote monitoring systems, and the future of aging in place.</p>
+            <div class="blog-card-footer">
+              <span class="blog-date">March 2024 · 5 min read</span>
+              <span class="read-link">Read article →</span>
             </div>
           </div>
         </div>
-
-        <div class="blog-card">
-          <div class="blog-img">📡</div>
-          <div class="blog-body">
-            <div class="blog-cat">Technology · IoT</div>
-            <div class="blog-title">Smart Monitoring: Why Passive Intelligence Beats Active Surveillance</div>
-            <p class="blog-excerpt">There's a fine line between helpful monitoring and invasive surveillance. How Saivion designs systems that are aware without being intrusive — and why that distinction matters.</p>
-            <div class="blog-footer">
-              <span class="blog-date">February 2024</span>
-              <span class="blog-read">7 min read →</span>
+        <div class="blog-side">
+          <div class="blog-sm-card">
+            <div class="blog-sm-icon">📡</div>
+            <div>
+              <div class="blog-sm-cat">Technology · IoT</div>
+              <div class="blog-sm-title">Smart Monitoring: Why Passive Intelligence Beats Surveillance</div>
+              <div class="blog-sm-date">February 2024 · 7 min</div>
+            </div>
+          </div>
+          <div class="blog-sm-card">
+            <div class="blog-sm-icon">👴</div>
+            <div>
+              <div class="blog-sm-cat">Society · Tech</div>
+              <div class="blog-sm-title">Technology for Aging Populations: Dignity & Independence</div>
+              <div class="blog-sm-date">December 2023 · 8 min</div>
+            </div>
+          </div>
+          <div class="blog-sm-card">
+            <div class="blog-sm-icon">🚀</div>
+            <div>
+              <div class="blog-sm-cat">Startup · Building</div>
+              <div class="blog-sm-title">Building Saivion: Notes from the Beginning</div>
+              <div class="blog-sm-date">October 2023 · 10 min</div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="blog-card">
-          <div class="blog-img">⚡</div>
-          <div class="blog-body">
-            <div class="blog-cat">Engineering</div>
-            <div class="blog-title">How Embedded Systems Are Transforming Everyday Life</div>
-            <p class="blog-excerpt">From smart appliances to medical devices — the invisible world of embedded computing is quietly making everything around us more intelligent and responsive.</p>
-            <div class="blog-footer">
-              <span class="blog-date">January 2024</span>
-              <span class="blog-read">6 min read →</span>
-            </div>
+      <div class="blog-grid reveal">
+        <div class="blog-grid-card">
+          <div class="blog-grid-img">⚡</div>
+          <div class="blog-grid-body">
+            <div class="blog-cat-tag">Engineering</div>
+            <div class="blog-card-title">How Embedded Systems Are Transforming Everyday Life</div>
+            <p class="blog-card-excerpt" style="font-size:0.82rem;color:rgba(250,247,240,0.4)">The invisible world of embedded computing quietly making everything around us more intelligent and responsive.</p>
+            <div class="blog-card-footer"><span class="blog-date">Jan 2024</span><span class="read-link">Read →</span></div>
           </div>
         </div>
-
-        <div class="blog-card">
-          <div class="blog-img">👴</div>
-          <div class="blog-body">
-            <div class="blog-cat">Society · Technology</div>
-            <div class="blog-title">Technology for Aging Populations: Dignity, Independence, and AI</div>
-            <p class="blog-excerpt">As global populations age, the challenge of supporting independent living becomes critical. Exploring how AI-assisted tools can extend autonomy while preserving dignity.</p>
-            <div class="blog-footer">
-              <span class="blog-date">December 2023</span>
-              <span class="blog-read">8 min read →</span>
-            </div>
+        <div class="blog-grid-card">
+          <div class="blog-grid-img">🧠</div>
+          <div class="blog-grid-body">
+            <div class="blog-cat-tag">AI · Research</div>
+            <div class="blog-card-title">Edge AI: Why Device-Level Processing Changes Everything</div>
+            <p class="blog-card-excerpt" style="font-size:0.82rem;color:rgba(250,247,240,0.4)">Running ML models on embedded hardware has profound implications for privacy, latency, and reliability.</p>
+            <div class="blog-card-footer"><span class="blog-date">Nov 2023</span><span class="read-link">Read →</span></div>
           </div>
         </div>
-
-        <div class="blog-card">
-          <div class="blog-img">🧠</div>
-          <div class="blog-body">
-            <div class="blog-cat">AI · Research</div>
-            <div class="blog-title">Edge AI: Why Processing at the Device Level Changes Everything</div>
-            <p class="blog-excerpt">Running machine learning models on embedded hardware — instead of in the cloud — has profound implications for privacy, latency, and reliability in critical applications.</p>
-            <div class="blog-footer">
-              <span class="blog-date">November 2023</span>
-              <span class="blog-read">6 min read →</span>
-            </div>
+        <div class="blog-grid-card">
+          <div class="blog-grid-img">🔬</div>
+          <div class="blog-grid-body">
+            <div class="blog-cat-tag">Research</div>
+            <div class="blog-card-title">Why Sensor Fusion Matters: Getting More from Less</div>
+            <p class="blog-card-excerpt" style="font-size:0.82rem;color:rgba(250,247,240,0.4)">Combining data from multiple sensors creates richer, more reliable pictures of complex real-world environments.</p>
+            <div class="blog-card-footer"><span class="blog-date">Sep 2023</span><span class="read-link">Read →</span></div>
           </div>
         </div>
-
-        <div class="blog-card">
-          <div class="blog-img">🚀</div>
-          <div class="blog-body">
-            <div class="blog-cat">Startup · Building</div>
-            <div class="blog-title">Building Saivion: Notes from the Beginning</div>
-            <p class="blog-excerpt">A founder's honest reflection on starting a technology company — the challenges, the decisions, the moments of doubt, and why the mission keeps everything moving forward.</p>
-            <div class="blog-footer">
-              <span class="blog-date">October 2023</span>
-              <span class="blog-read">10 min read →</span>
-            </div>
-          </div>
-        </div>
-
       </div>
 
     </div>
@@ -1723,103 +2547,100 @@
 
 </div>
 
-<!-- ═══════════════════════════════════════════════════════ -->
-<!--  CONTACT PAGE                                           -->
-<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════ -->
 <div id="page-contact" class="page">
 
-  <div class="page-header">
+  <div class="page-head">
     <div class="container">
       <div class="breadcrumb">Saivion <span>/ Contact</span></div>
-      <div class="tag">Get In Touch</div>
-      <h1 class="section-title">Let's Build<br><span class="cyan">Something Together</span></h1>
-      <p class="lead">For partnerships, collaborations, or product inquiries — we'd love to hear from you.</p>
+      <div class="label">Get In Touch</div>
+      <h1 class="page-h1">Let's Build<br><span style="color:var(--lime)">Something Together</span></h1>
+      <p class="page-lead">For partnerships, collaborations, product inquiries — or just to say hello. We respond within 24–48 hours.</p>
     </div>
   </div>
 
   <section class="section">
     <div class="container">
-      <div class="contact-grid">
+      <div class="contact-layout">
 
-        <!-- Contact Info -->
+        <!-- Info -->
         <div class="reveal">
-          <div class="tag" style="margin-bottom:32px">Contact Information</div>
-
-          <div class="contact-info-item">
-            <div class="contact-icon">✉️</div>
-            <div>
-              <div class="contact-label">Email</div>
-              <div class="contact-value"><a href="mailto:Saifurrahman6448@gmail.com">Saifurrahman6448@gmail.com</a></div>
+          <div class="contact-info-strip">
+            <div class="ci-row">
+              <div class="ci-icon">✉️</div>
+              <div>
+                <div class="ci-label">Email</div>
+                <div class="ci-value"><a href="mailto:Saifurrahman6448@gmail.com">Saifurrahman6448@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="ci-row">
+              <div class="ci-icon">📍</div>
+              <div>
+                <div class="ci-label">Location</div>
+                <div class="ci-value" style="line-height:1.6">Vidnasinkatu 2 AS 311/3<br>Kokkola 67100, Finland</div>
+              </div>
+            </div>
+            <div class="ci-row">
+              <div class="ci-icon">🌐</div>
+              <div>
+                <div class="ci-label">Company</div>
+                <div class="ci-value">Saivion Technologies</div>
+              </div>
+            </div>
+            <div class="ci-row">
+              <div class="ci-icon">⏱️</div>
+              <div>
+                <div class="ci-label">Response Time</div>
+                <div class="ci-value" style="color:var(--lime)">24–48 hours</div>
+              </div>
             </div>
           </div>
 
-          <div class="contact-info-item">
-            <div class="contact-icon">📍</div>
-            <div>
-              <div class="contact-label">Location</div>
-              <div class="contact-value">Vidnasinkatu 2 AS 311/3<br>Kokkola 67100, Finland</div>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="contact-icon">🌐</div>
-            <div>
-              <div class="contact-label">Company</div>
-              <div class="contact-value">Saivion Technologies</div>
-            </div>
-          </div>
-
-          <div class="contact-info-item" style="border-bottom:none">
-            <div class="contact-icon">⏱️</div>
-            <div>
-              <div class="contact-label">Response Time</div>
-              <div class="contact-value" style="color:var(--green)">Usually within 24–48 hours</div>
-            </div>
-          </div>
-
-          <div style="margin-top:40px;padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-            <p class="mono-label" style="margin-bottom:12px">Open For</p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <span class="tech-tag" style="color:var(--cyan)">Partnerships</span>
-              <span class="tech-tag" style="color:var(--cyan)">Collaborations</span>
-              <span class="tech-tag" style="color:var(--cyan)">Product Inquiries</span>
-              <span class="tech-tag" style="color:var(--cyan)">Research</span>
-              <span class="tech-tag" style="color:var(--cyan)">Investments</span>
+          <div class="open-for">
+            <div class="open-label">Open for</div>
+            <div class="open-tags">
+              <span class="open-tag">Partnerships</span>
+              <span class="open-tag">Collaborations</span>
+              <span class="open-tag">Product Inquiries</span>
+              <span class="open-tag">Research</span>
+              <span class="open-tag">Investment</span>
             </div>
           </div>
         </div>
 
-        <!-- Contact Form -->
-        <div class="reveal">
-          <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:48px">
-            <div class="tag" style="margin-bottom:28px">Send a Message</div>
-            <div class="contact-form" id="contactForm">
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">First Name</label>
-                  <input type="text" class="form-input" placeholder="Your first name" id="firstName">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Last Name</label>
-                  <input type="text" class="form-input" placeholder="Your last name" id="lastName">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Email Address</label>
-                <input type="email" class="form-input" placeholder="your@email.com" id="email">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Subject</label>
-                <input type="text" class="form-input" placeholder="What's this about?" id="subject">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Message</label>
-                <textarea class="form-textarea" placeholder="Tell us about your project, idea, or inquiry..." id="message"></textarea>
-              </div>
-              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitForm()">
-                Send Message <span class="arrow">→</span>
-              </button>
+        <!-- Form -->
+        <div class="contact-form-wrap reveal reveal-delay-1">
+          <h3 class="form-title">Send a <span>Message</span></h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="fl">First Name</label>
+              <input type="text" class="fi" placeholder="Your first name" id="fn">
             </div>
+            <div class="form-field">
+              <label class="fl">Last Name</label>
+              <input type="text" class="fi" placeholder="Your last name" id="ln">
+            </div>
+            <div class="form-field full">
+              <label class="fl">Email Address</label>
+              <input type="email" class="fi" placeholder="your@email.com" id="em">
+            </div>
+            <div class="form-field full">
+              <label class="fl">Subject</label>
+              <input type="text" class="fi" placeholder="What's this about?" id="su">
+            </div>
+            <div class="form-field full">
+              <label class="fl">Message</label>
+              <textarea class="fi fi-textarea" placeholder="Tell us about your project, idea, or inquiry..." id="ms"></textarea>
+            </div>
+          </div>
+          <div class="submit-row">
+            <span class="submit-note">We typically reply within 24–48 hours.</span>
+            <button class="btn btn-lime" onclick="sendMsg()">
+              Send Message
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
 
@@ -1831,19 +2652,22 @@
 
 </main>
 
-<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
 <footer>
   <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-name">Saivion<span>.</span></div>
-        <p class="footer-desc">Intelligent technology for everyday life. Building AI-powered systems that improve safety, health, and daily living.</p>
-        <div style="margin-top:24px;font-family:var(--font-mono);font-size:0.7rem;color:var(--gray2)">
-          Based in Kokkola, Finland 🇫🇮
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <div class="footer-logo-mark">S</div>
+          <span class="footer-logo-name">SAIVION</span>
         </div>
+        <p class="footer-brand-desc">Intelligent technology for everyday life. Building AI-powered systems that improve safety, health, and daily living.</p>
+        <div class="footer-location">Kokkola 67100, Finland 🇫🇮</div>
       </div>
       <div>
-        <div class="footer-col-title">Company</div>
+        <div class="footer-col-head">Company</div>
         <ul class="footer-links">
           <li><a onclick="navigate('about')">About</a></li>
           <li><a onclick="navigate('research')">Research</a></li>
@@ -1852,7 +2676,7 @@
         </ul>
       </div>
       <div>
-        <div class="footer-col-title">Products</div>
+        <div class="footer-col-head">Products</div>
         <ul class="footer-links">
           <li><a onclick="navigate('products')">Saivion Care</a></li>
           <li><a onclick="navigate('products')">Saivion Home</a></li>
@@ -1861,9 +2685,9 @@
         </ul>
       </div>
       <div>
-        <div class="footer-col-title">Technology</div>
+        <div class="footer-col-head">Technology</div>
         <ul class="footer-links">
-          <li><a onclick="navigate('technology')">Artificial Intelligence</a></li>
+          <li><a onclick="navigate('technology')">AI Systems</a></li>
           <li><a onclick="navigate('technology')">Embedded Systems</a></li>
           <li><a onclick="navigate('technology')">IoT Devices</a></li>
           <li><a onclick="navigate('technology')">Machine Learning</a></li>
@@ -1877,144 +2701,145 @@
   </div>
 </footer>
 
-<!-- ─── SCRIPTS ────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
 <script>
-// ── Navigation System ──────────────────────────────────
+/* ── CURSOR ─────────────────────────── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+function animRing() { rx += (mx-rx)*0.12; ry += (my-ry)*0.12; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(animRing); }
+animRing();
+
+/* ── CANVAS BACKGROUND ──────────────── */
+const canvas = document.getElementById('bg-canvas');
+const ctx    = canvas.getContext('2d');
+let W, H, nodes = [], frame = 0;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Node {
+  constructor() { this.reset(); }
+  reset() {
+    this.x  = Math.random() * W;
+    this.y  = Math.random() * H;
+    this.vx = (Math.random()-.5)*0.4;
+    this.vy = (Math.random()-.5)*0.4;
+    this.r  = Math.random()*1.5+0.5;
+    this.a  = Math.random();
+    this.ta = Math.random()*0.6+0.1;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.a += (this.ta - this.a) * 0.02;
+    if (this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+  }
+}
+
+for (let i=0; i<80; i++) nodes.push(new Node());
+
+function drawBg() {
+  ctx.clearRect(0,0,W,H);
+  frame++;
+
+  // Draw connections
+  for (let i=0; i<nodes.length; i++) {
+    for (let j=i+1; j<nodes.length; j++) {
+      const dx = nodes[i].x - nodes[j].x;
+      const dy = nodes[i].y - nodes[j].y;
+      const d  = Math.sqrt(dx*dx+dy*dy);
+      if (d < 140) {
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.strokeStyle = `rgba(99,102,241,${(1-d/140)*0.08})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw nodes
+  nodes.forEach(n => {
+    n.update();
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(163,230,53,${n.a*0.4})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+/* ── NAVIGATION ─────────────────────── */
 function navigate(page) {
-  // Hide all pages
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  // Show target page
-  const target = document.getElementById('page-' + page);
-  if (target) target.classList.add('active');
-  // Update nav active state
+  const t = document.getElementById('page-'+page);
+  if (t) t.classList.add('active');
   document.querySelectorAll('[data-page]').forEach(a => a.classList.remove('active'));
-  document.querySelectorAll('[data-page="' + page + '"]').forEach(a => a.classList.add('active'));
-  // Scroll to top
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  // Re-trigger reveal animations
-  setTimeout(initReveal, 100);
-  // Progress bar animation
-  showProgress();
+  document.querySelectorAll('[data-page="'+page+'"]').forEach(a => a.classList.add('active'));
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(initReveal, 80);
 }
 
-function showProgress() {
-  const bar = document.getElementById('progress');
-  bar.style.width = '0%';
-  bar.style.transition = 'none';
-  setTimeout(() => {
-    bar.style.transition = 'width 0.4s ease';
-    bar.style.width = '100%';
-  }, 10);
-  setTimeout(() => {
-    bar.style.transition = 'opacity 0.3s';
-    bar.style.opacity = '0';
-    setTimeout(() => { bar.style.width = '0'; bar.style.opacity = '1'; }, 300);
-  }, 600);
-}
-
-// ── Mobile Menu ────────────────────────────────────────
 function toggleMobile() {
-  const menu = document.getElementById('mobileMenu');
-  menu.classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
 }
 
-// ── Scroll Reveal ──────────────────────────────────────
+/* ── TECH ACCORDION ─────────────────── */
+function toggleTech(row) {
+  const isOpen = row.classList.contains('open');
+  document.querySelectorAll('.tech-row').forEach(r => r.classList.remove('open'));
+  if (!isOpen) row.classList.add('open');
+}
+
+/* ── SCROLL REVEAL ──────────────────── */
 function initReveal() {
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        observer.unobserve(entry.target);
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.1 });
-  reveals.forEach(r => {
-    r.classList.remove('visible');
-    observer.observe(r);
-  });
+  }, { threshold: 0.08 });
+  els.forEach(el => { el.classList.remove('visible'); obs.observe(el); });
 }
 
-// ── Particles ──────────────────────────────────────────
-function createParticles() {
-  const container = document.getElementById('particles');
-  if (!container) return;
-  for (let i = 0; i < 20; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.animationDuration = (8 + Math.random() * 15) + 's';
-    p.style.animationDelay = (Math.random() * 10) + 's';
-    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
-    container.appendChild(p);
-  }
-}
-
-// ── Form Submit ────────────────────────────────────────
-function submitForm() {
-  const first = document.getElementById('firstName').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-  if (!first || !email || !message) {
-    alert('Please fill in all required fields.');
-    return;
-  }
-  // Clear form
-  ['firstName','lastName','email','subject','message'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
-  // Show toast
+/* ── FORM SUBMIT ────────────────────── */
+function sendMsg() {
+  const fn = document.getElementById('fn').value.trim();
+  const em = document.getElementById('em').value.trim();
+  const ms = document.getElementById('ms').value.trim();
+  if (!fn || !em || !ms) { alert('Please fill in all required fields.'); return; }
+  ['fn','ln','em','su','ms'].forEach(id => document.getElementById(id).value = '');
   const toast = document.getElementById('toast');
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3500);
 }
 
-// ── Typed Effect for Hero ──────────────────────────────
-function typeEffect() {
-  const texts = ['Everyday Life.', 'Healthcare.', 'Safety.', 'The Future.'];
-  let i = 0, j = 0, deleting = false;
-  const el = document.querySelector('.hero-subtitle');
-  if (!el) return;
-  const base = 'Intelligent Technology for ';
-  function tick() {
-    const word = texts[i];
-    if (!deleting) {
-      el.textContent = base + word.slice(0, j + 1);
-      j++;
-      if (j === word.length) { deleting = true; setTimeout(tick, 2000); return; }
-    } else {
-      el.textContent = base + word.slice(0, j - 1);
-      j--;
-      if (j === 0) { deleting = false; i = (i + 1) % texts.length; }
-    }
-    setTimeout(tick, deleting ? 60 : 100);
-  }
-  setTimeout(tick, 1500);
-}
-
-// ── Nav Scroll Effect ──────────────────────────────────
+/* ── NAV SCROLL ─────────────────────── */
 window.addEventListener('scroll', () => {
-  const nav = document.querySelector('nav');
-  if (window.scrollY > 50) {
-    nav.style.background = 'rgba(5,10,18,0.98)';
-  } else {
-    nav.style.background = 'rgba(5,10,18,0.85)';
-  }
+  document.getElementById('navbar').style.background =
+    window.scrollY > 40 ? 'rgba(5,5,10,0.95)' : 'transparent';
 });
 
-// ── Init ───────────────────────────────────────────────
+/* ── INIT ───────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
-  createParticles();
-  initReveal();
-  typeEffect();
-
-  // Handle logo click
-  document.querySelector('.nav-logo').addEventListener('click', () => navigate('home'));
-
-  // Trigger initial reveal after a short delay
-  setTimeout(initReveal, 200);
+  setTimeout(initReveal, 150);
 });
 </script>
-
 </body>
 </html>
